@@ -36,12 +36,10 @@
   .show-closed input{accent-color:var(--gold);cursor:pointer}
   .notice{max-width:1280px;margin:0 auto;padding:8px 24px 0;font-size:12.5px;color:var(--gold2);display:none}
 
-  .stats{max-width:1280px;margin:8px auto 0;padding:0 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-  .pager{display:flex;gap:6px;align-items:center}
-  .pager button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:13px;cursor:pointer}
-  .pager button:disabled{opacity:.35;cursor:not-allowed}
-  .pager button.cur{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;border-color:transparent;font-weight:600}
-  .pager .pg-info{font-size:12px;color:var(--muted);margin:0 6px}
+  .stats{max-width:860px;margin:8px auto 0;padding:0 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .sentinel{max-width:860px;margin:0 auto 40px;padding:18px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer}
+  .sentinel .spin{display:inline-block;animation:rot 1.1s linear infinite;margin-right:6px}
+  .sentinel:hover{color:var(--gold2)}
   .preload-bar{font-size:12px;color:var(--muted)}
   .preload-bar b{color:var(--gold2)}
 
@@ -138,10 +136,11 @@
 
 <div class="stats">
   <span id="statLeft">加载中…</span>
-  <div class="pager" id="pager"></div>
+  <span>下拉加载更多</span>
 </div>
 
 <main class="grid" id="grid"><div class="loading"><span class="spin">🏛️</span><br>正在载入数据…</div></main>
+<div class="sentinel" id="sentinel">↓ 继续下拉加载更多</div>
 
 <!-- 详情弹窗 -->
 <div class="modal-mask" id="mask" onclick="if(event.target===this)closeModal()">
@@ -184,7 +183,7 @@ let curSearch = "";
 let showClosed = false;
 let page = 1;
 let lastPageList = [];
-const fileCache = new Map();   // file -> records（含 first.json）
+const fileCache = new Map();
 
 const GRADS = [
  "linear-gradient(135deg,#8e2f2f,#c9a25e)","linear-gradient(135deg,#4a3f7a,#8a6ab0)",
@@ -288,91 +287,36 @@ function matchSearch(m, q){
     (m.ad&&m.ad.includes(q)) || (m.p&&m.p.includes(q));
 }
 
-/* 浏览模式：按索引偏移量，只加载当前页涉及的省份文件（后台预热后大多直接命中缓存） */
-async function loadBrowsePage(){
-  const provs = scopedProvs();
-  const offsets = [];
-  let acc = 0;
-  for(const p of provs){
-    const cnt = showClosed ? p.count : p.vis;
-    offsets.push({prov:p, start:acc, end:acc+cnt});
-    acc += cnt;
-  }
-  const total = acc;
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  if(page > totalPages) page = totalPages;
-  const start = (page-1)*PAGE_SIZE, end = page*PAGE_SIZE;
+/* 下拉加载：逐步把数据累加进 pool，每次渲染 50 条 */
+let pool = [], loadedIdx = 0, visibleCount = 0;
+let loadingMore = false, searchDone = false, totalKnown = 0;
+const BATCH = 50;
 
-  const need = offsets.filter(o=>o.start < end && o.end > start);
-  let items = [];
-  for(const o of need){
-    const recs = await getFile(o.prov.file);
-    const local = showClosed ? recs : recs.filter(m=>!CLOSED_SET.has(m.st));
-    const s = Math.max(0, start - o.start);
-    const e = Math.min(local.length, end - o.start);
-    items = items.concat(local.slice(s, e));
-  }
-  return {total, totalPages, items};
-}
-
-/* 精选模式：仅加载独立的一级博物馆表 */
-async function loadFirstPage(){
-  const q = curSearch.toLowerCase();
-  const list = curSearch ? firstList.filter(m=>matchSearch(m,q)) : firstList;
-  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if(page > totalPages) page = totalPages;
-  return {total:list.length, totalPages, items:list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE)};
-}
-
-/* 搜索模式：全量数据中搜索（带进度提示） */
-async function loadSearchPage(){
+/* 确保 pool 至少有 target 条；按需拉取省份文件，已预热过的直接命中缓存 */
+async function ensurePool(target){
+  if(curRegion==="精选·一级") return;   // 精选表已在 init 中全量载入
   const provs = scopedProvs();
   const q = curSearch.toLowerCase();
-  let list = [], done = 0;
-  for(const p of provs){
+  while(pool.length < target && loadedIdx < provs.length){
+    const p = provs[loadedIdx];
     const recs = await getFile(p.file);
-    done++;
-    const label = document.querySelector("#grid .loading p");
-    if(label) label.textContent = `正在搜索全部数据… ${done}/${provs.length} 个省份数据包`;
     for(const m of recs){
       if(!showClosed && CLOSED_SET.has(m.st)) continue;
-      if(matchSearch(m, q)) list.push(m);
+      if(q && !matchSearch(m, q)) continue;
+      pool.push(m);
     }
+    loadedIdx++;
   }
-  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if(page > totalPages) page = totalPages;
-  return {total:list.length, totalPages, items:list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE)};
+  if(loadedIdx >= provs.length) searchDone = true;
 }
 
-/* ---------- 渲染列表 ---------- */
-let loadSeq = 0;
-async function loadPage(){
-  const seq = ++loadSeq;
-  const grid = document.getElementById("grid");
-  grid.innerHTML = `<div class="loading"><span class="spin">🏛️</span><br><p>正在载入数据…</p></div>`;
-  let result;
-  if(curRegion==="精选·一级")           result = await loadFirstPage();
-  else if(curSearch)                    result = await loadSearchPage();
-  else                                  result = await loadBrowsePage();
-  if(seq !== loadSeq) return;
-  const {total, totalPages, items} = result;
-  lastPageList = items;
-
-  document.getElementById("statLeft").textContent =
-    `共 ${total.toLocaleString()} 家博物馆 · 第 ${page} / ${totalPages} 页`;
-  renderPager(totalPages);
-
-  if(!items.length){
-    grid.innerHTML = `<div class="empty"><div class="icon">🔍</div>没有找到匹配的博物馆<br><small>试试换个关键词或放宽筛选条件</small></div>`;
-    return;
-  }
-  const LV_TXT = {"一级":"一级","二级":"二级","三级":"三级"};
-  grid.innerHTML = items.map((m,i)=>`
+function cardHTML(m, i){
+  return `
     <div class="card" onclick="openModal(${i})">
       <div class="card-logo">
         <div class="grad" style="background:${gradOf(m.n)}"></div>
         <div class="emoji">${emojiOf(m)}</div>
-        ${LV_TXT[m.lv]?`<div class="lv-badge">${LV_TXT[m.lv]}</div>`:""}
+        ${["一级","二级","三级"].includes(m.lv)?`<div class="lv-badge">${m.lv}</div>`:""}
       </div>
       <div class="card-body">
         <h3>${esc(m.n)}</h3>
@@ -382,31 +326,77 @@ async function loadPage(){
         </div>
         <div class="card-tags">
           ${m.fr==="免费"?`<span class="tag free">免费</span>`:(m.fr?`<span class="tag warn">${esc(m.fr)}</span>`:`<span class="tag region">收费情况未知</span>`)}
-          ${["一级","二级","三级"].includes(m.lv)?`<span class="tag">国家${m.lv}博物馆</span>`:(m.lv&&m.lv!=="未定级"?`<span class="tag region">${esc(m.lv)}</span>`:"")}
           ${CLOSED_SET.has(m.st)?`<span class="tag warn">${esc(m.st)}</span>`:""}
         </div>
       </div>
       <div class="card-arrow">›</div>
-    </div>`).join("");
-  window.scrollTo({top:0});
+    </div>`;
 }
 
-function renderPager(totalPages){
-  const box = document.getElementById("pager");
-  const nums = [];
-  const add = n=>nums.push(`<button class="${n===page?"cur":""}" onclick="gotoPage(${n})">${n}</button>`);
-  add(1);
-  const s = Math.max(2, page-2), e = Math.min(totalPages-1, page+2);
-  if(s>2) nums.push(`<span class="pg-info">…</span>`);
-  for(let n=s;n<=e;n++) add(n);
-  if(e<totalPages-1) nums.push(`<span class="pg-info">…</span>`);
-  if(totalPages>1) add(totalPages);
-  box.innerHTML =
-    `<button ${page<=1?"disabled":""} onclick="gotoPage(${page-1})">‹</button>` +
-    nums.join("") +
-    `<button ${page>=totalPages?"disabled":""} onclick="gotoPage(${page+1})">›</button>`;
+/* ---------- 渲染列表 ---------- */
+let loadSeq = 0;
+async function loadPage(){
+  const seq = ++loadSeq;
+  pool = []; loadedIdx = 0; visibleCount = 0;
+  searchDone = false; loadingMore = false;
+
+  if(curRegion==="精选·一级"){
+    const q = curSearch.toLowerCase();
+    pool = q ? firstList.filter(m=>matchSearch(m,q)) : firstList;
+    searchDone = true;
+    totalKnown = pool.length;
+  }else{
+    totalKnown = scopedProvs().reduce((s,p)=>s+(showClosed?p.count:p.vis),0);
+  }
+  lastPageList = pool;   // 供详情弹窗读取
+  document.getElementById("grid").innerHTML = "";
+  document.getElementById("sentinel").innerHTML = `<span class="spin">🏛️</span> 正在载入数据…`;
+  await loadMore(true, seq);
 }
-function gotoPage(n){ page=n; loadPage(); }
+
+async function loadMore(initial=false, seq=loadSeq){
+  if(loadingMore) return;
+  if(!initial && searchDone && visibleCount >= pool.length) return;
+  loadingMore = true;
+  const sentinel = document.getElementById("sentinel");
+  if(!initial) sentinel.innerHTML = `<span class="spin">🏛️</span> 正在加载更多…`;
+
+  await ensurePool(visibleCount + BATCH);
+  if(seq !== loadSeq){ loadingMore=false; return; }
+
+  const nextCount = Math.min(pool.length, visibleCount + BATCH);
+  const html = pool.slice(visibleCount, nextCount).map((m,i)=>cardHTML(m, visibleCount+i)).join("");
+  const grid = document.getElementById("grid");
+  if(initial){
+    grid.innerHTML = html || `<div class="empty"><div class="icon">🔍</div>没有找到匹配的博物馆<br><small>试试换个关键词或放宽筛选条件</small></div>`;
+    window.scrollTo({top:0});
+  }else{
+    grid.insertAdjacentHTML("beforeend", html);
+  }
+  visibleCount = nextCount;
+
+  const total = (curRegion==="精选·一级" || searchDone) ? pool.length : totalKnown;
+  document.getElementById("statLeft").textContent =
+    `已显示 ${visibleCount.toLocaleString()} / ${total.toLocaleString()} 家博物馆`;
+  sentinel.innerHTML = (searchDone && visibleCount >= pool.length)
+    ? `✓ 已全部加载（共 ${pool.length.toLocaleString()} 家）`
+    : `↓ 继续下拉加载更多（每次 ${BATCH} 家）`;
+  loadingMore = false;
+  // 若加载后页面仍不足以滚动（大屏/数据少），继续补一批
+  if(!searchDone || visibleCount < pool.length){
+    setTimeout(()=>{
+      const s = document.getElementById("sentinel");
+      if(s.getBoundingClientRect().top < window.innerHeight + 100) loadMore();
+    }, 80);
+  }
+}
+
+/* 滚动到底自动加载 */
+const io = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && !loadingMore) loadMore();
+}, {rootMargin:"300px"});
+io.observe(document.getElementById("sentinel"));
+document.getElementById("sentinel").addEventListener("click",()=>loadMore());
 
 /* ---------- 详情弹窗 ---------- */
 function openModal(i){
