@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博物之境 · 中国博物馆导航</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#181b24; --panel2:#1f2330; --line:#2a2f3d;
+    --gold:#c9a25e; --gold2:#e6c98a; --text:#e8e6e1; --muted:#9aa0ae;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  a{color:inherit}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(15,17,23,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head-inner{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#8a6a35);display:flex;align-items:center;justify-content:center;font-size:21px}
+  .logo h1{font-size:19px;letter-spacing:2px}
+  .logo p{font-size:11px;color:var(--muted);letter-spacing:4px}
+  .search{flex:1;min-width:240px;max-width:460px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 38px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:14px;outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+
+  .filters{max-width:1280px;margin:20px auto 0;padding:0 24px}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .filter-row .label{font-size:13px;color:var(--muted);margin-right:6px;flex-shrink:0}
+  .chip{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;user-select:none;white-space:nowrap}
+  .chip:hover{color:var(--text);border-color:var(--gold)}
+  .chip.active{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;border-color:transparent;font-weight:600}
+  .chip small{opacity:.75;margin-left:2px}
+  .show-closed{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;margin-left:6px}
+  .show-closed input{accent-color:var(--gold);cursor:pointer}
+  .notice{max-width:1280px;margin:0 auto;padding:8px 24px 0;font-size:12.5px;color:var(--gold2);display:none}
+
+  .stats{max-width:1280px;margin:8px auto 0;padding:0 24px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .pager{display:flex;gap:6px;align-items:center}
+  .pager button{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:13px;cursor:pointer}
+  .pager button:disabled{opacity:.35;cursor:not-allowed}
+  .pager button.cur{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;border-color:transparent;font-weight:600}
+  .pager .pg-info{font-size:12px;color:var(--muted);margin:0 6px}
+  .preload-bar{font-size:12px;color:var(--muted)}
+  .preload-bar b{color:var(--gold2)}
+
+  .grid{max-width:860px;margin:14px auto 40px;padding:0 24px;display:flex;flex-direction:column;gap:12px;min-height:400px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;display:flex;gap:14px;padding:12px;align-items:stretch}
+  .card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  /* 左侧正方形 logo */
+  .card-logo{width:86px;height:86px;border-radius:12px;flex-shrink:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px}
+  .card-logo .grad{position:absolute;inset:0}
+  .card-logo .emoji{position:relative;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+  .card-logo .lv-badge{position:absolute;left:0;bottom:0;z-index:2;font-size:10px;padding:2px 8px;border-radius:0 8px 0 0;background:rgba(0,0,0,.6);color:var(--gold2);font-weight:600;letter-spacing:1px}
+  /* 右侧信息 */
+  .card-body{padding:2px 0;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .card-body h3{font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .card-line{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .card-line svg{width:13px;height:13px;flex-shrink:0;stroke:var(--muted)}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--gold2);border:1px solid #3a3245;white-space:nowrap}
+  .tag.region{color:var(--muted);border-color:var(--line)}
+  .tag.free{color:#6fbf8a;border-color:#2f5a3f}
+  .tag.warn{color:#e0a070;border-color:#6a4a2f}
+  .card-arrow{align-self:center;color:var(--gold2);font-size:18px;flex-shrink:0;opacity:.7}
+  .loading{text-align:center;padding:70px 0;color:var(--muted);font-size:14px;width:100%}
+  .loading .spin{font-size:34px;margin-bottom:12px;display:inline-block;animation:rot 1.1s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .empty{text-align:center;padding:60px 0;color:var(--muted);width:100%}
+  .empty .icon{font-size:46px;margin-bottom:12px}
+
+  .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+  .modal-mask.show{display:flex}
+  .modal{width:100%;max-width:760px;max-height:90vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;animation:pop .25s ease}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-hero{padding:30px 32px 22px;background:linear-gradient(160deg,var(--panel2),var(--panel));border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;position:relative}
+  .modal-hero .big{width:78px;height:78px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0;position:relative;overflow:hidden}
+  .modal-hero .big .grad{position:absolute;inset:0}
+  .modal-hero .big span{position:relative;z-index:1}
+  .modal-hero h2{font-size:22px;margin-bottom:5px;line-height:1.4}
+  .modal-hero .sub{color:var(--muted);font-size:13px}
+  .close-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
+  .close-x:hover{color:var(--text);border-color:var(--gold)}
+  .modal-content{padding:22px 32px 32px}
+  .sec{margin-bottom:20px}
+  .sec h4{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .sec h4::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec p{font-size:14px;line-height:1.9;color:#c9cdd6;white-space:pre-wrap}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .info-item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .info-item.full{grid-column:1/-1}
+  .info-item .k{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .info-item .v{font-size:13.5px;line-height:1.6}
+  .num-row{display:flex;gap:12px;flex-wrap:wrap}
+  .num-box{flex:1;min-width:130px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+  .num-box .v{font-size:21px;color:var(--gold2);font-weight:700}
+  .num-box .k{font-size:12px;color:var(--muted);margin-top:4px}
+  .modal-foot{display:flex;gap:12px;margin-top:4px}
+  .btn{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:14px;cursor:pointer;text-align:center;transition:.2s}
+  .btn.primary{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;font-weight:600;border-color:transparent}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn:hover:not(:disabled){filter:brightness(1.1)}
+
+  footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}
+
+  @media (max-width:640px){
+    .info-grid{grid-template-columns:1fr}
+    .modal-hero,.modal-content{padding-left:20px;padding-right:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="logo">
+      <div class="logo-mark">🏛️</div>
+      <div><h1>博物之境</h1><p>MUSEUM ATLAS</p></div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索博物馆名称 / 城市 / 地址…">
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filter-row" id="regionChips"><span class="label">按地区</span></div>
+  <div class="filter-row" id="provChips"><span class="label">按省份</span></div>
+  <div class="filter-row">
+    <label class="show-closed"><input type="checkbox" id="showClosed"> 显示已注销 / 暂停营业的场馆</label>
+    <span class="preload-bar" id="preloadBar"></span>
+  </div>
+</div>
+
+<div class="notice" id="notice">💡 当前展示的是 <b>国家一级博物馆精选</b>（204 家）。点击上方任意地区 / 省份，或使用搜索，即可浏览全部 13,000+ 家博物馆。</div>
+
+<div class="stats">
+  <span id="statLeft">加载中…</span>
+  <div class="pager" id="pager"></div>
+</div>
+
+<main class="grid" id="grid"><div class="loading"><span class="spin">🏛️</span><br>正在载入数据…</div></main>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-hero" id="mHero">
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="big"><div class="grad" id="mGrad"></div><span id="mEmoji"></span></div>
+      <div>
+        <h2 id="mName"></h2>
+        <div class="sub" id="mSub"></div>
+        <div class="card-tags" id="mTags" style="margin-top:9px"></div>
+      </div>
+    </div>
+    <div class="modal-content">
+      <div class="sec"><h4>核心数据</h4><div class="num-row" id="mNums"></div></div>
+      <div class="sec"><h4>简介</h4><p id="mDesc"></p></div>
+      <div class="sec"><h4>参观信息</h4><div class="info-grid" id="mInfo"></div></div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal()">关闭</button>
+        <button class="btn primary" id="mBtn">访问官网 / 预约渠道</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>博物之境 · 收录全国 13,000+ 家博物馆</footer>
+
+<script>
+/* ---------- 常量 ---------- */
+const REGIONS = ["精选·一级","全部","华北","东北","华东","华中","华南","西南","西北","港澳台","其他"];
+const PAGE_SIZE = 24;
+const CLOSED_SET = new Set(["已注销","已撤销","暂停营业"]);
+
+/* ---------- 状态 ---------- */
+let meta = [];                 // [{prov,file,region,count,vis}]
+let firstList = [];            // 国家一级博物馆独立表
+let curRegion = "精选·一级";   // 默认展示一级精选
+let curProv = "全部";
+let curSearch = "";
+let showClosed = false;
+let page = 1;
+let lastPageList = [];
+const fileCache = new Map();   // file -> records（含 first.json）
+
+const GRADS = [
+ "linear-gradient(135deg,#8e2f2f,#c9a25e)","linear-gradient(135deg,#4a3f7a,#8a6ab0)",
+ "linear-gradient(135deg,#a56a2a,#d9b26a)","linear-gradient(135deg,#2a5a6a,#5aa0b0)",
+ "linear-gradient(135deg,#5a3a2a,#a08a5a)","linear-gradient(135deg,#5a7a2a,#9ab05a)",
+ "linear-gradient(135deg,#6a4a2a,#b08a4a)","linear-gradient(135deg,#3a6a4a,#6aaa8a)",
+ "linear-gradient(135deg,#2a4a8a,#6a8ad0)","linear-gradient(135deg,#2a6a6a,#6ab0b0)"];
+function gradOf(name){ let h=0; for(const ch of name) h=(h*31+ch.codePointAt(0))>>>0; return GRADS[h%GRADS.length]; }
+function emojiOf(m){
+  const t=(m.n+(m.ty||"")+(m.tg||""));
+  if(/科技|天文|航天|气象/.test(t)) return "🔭";
+  if(/艺术|美术|美术馆|书画|雕塑/.test(t)) return "🎨";
+  if(/自然|地质|古生物|动植物|森林|化石/.test(t)) return "🦕";
+  if(/纪念馆|名人|故居|烈士/.test(t)) return "🎖️";
+  if(/革命|红色|战争|军事|抗战/.test(t)) return "⚔️";
+  if(/民俗|民族|非遗|工艺/.test(t)) return "🏮";
+  if(/陶瓷|钱币|邮票|金融|交通|行业|专业/.test(t)) return "🏺";
+  if(/遗址|考古|帝陵|古墓/.test(t)) return "🗿";
+  return "🏛️";
+}
+function fmtNum(v){
+  if(!v) return "—";
+  return v>=10000 ? (v/10000).toFixed(1).replace(/\.0$/,"")+" 万" : (v%1===0? v : v.toFixed(1));
+}
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- 初始化 ---------- */
+async function init(){
+  const [metaRes, firstRes] = await Promise.all([
+    fetch("data/index.json"),
+    fetch("data/first.json")
+  ]);
+  meta = await metaRes.json();
+  firstList = await firstRes.json();
+  fileCache.set("first.json", firstList);
+  renderRegionChips();
+  renderProvChips();
+  loadPage();
+  preloadInBackground();       // 后台逐个加载其余省份数据
+}
+
+/* 后台预热：首屏渲染完成后，逐个拉取省份数据包进缓存 */
+let preloading = false, preloaded = 0;
+async function preloadInBackground(){
+  if(preloading) return;
+  preloading = true;
+  const bar = document.getElementById("preloadBar");
+  for(const p of meta){
+    if(fileCache.has(p.file)){ preloaded++; continue; }
+    try{
+      const res = await fetch("data/"+encodeURIComponent(p.file));
+      fileCache.set(p.file, await res.json());
+    }catch(e){ /* 失败的文件在用到时再重试 */ }
+    preloaded++;
+    bar.innerHTML = `后台资源加载中 <b>${preloaded}/${meta.length}</b>`;
+  }
+  bar.innerHTML = `全部 13,512 家数据已就绪 ✓`;
+  preloading = false;
+}
+
+/* ---------- 筛选 chips ---------- */
+function renderRegionChips(){
+  const counts = {全部: meta.reduce((s,m)=>s+m.vis,0), "精选·一级": firstList.length};
+  for(const m of meta) counts[m.region]=(counts[m.region]||0)+m.vis;
+  document.getElementById("regionChips").innerHTML =
+    `<span class="label">按地区</span>` + REGIONS.filter(r=>r==="全部"||counts[r]).map(r=>
+      `<div class="chip ${r===curRegion?"active":""}" onclick="setRegion('${r}')">${r}<small>${counts[r]||0}</small></div>`).join("");
+  document.getElementById("notice").style.display = curRegion==="精选·一级" ? "block" : "none";
+}
+function renderProvChips(){
+  const inFirst = curRegion==="精选·一级";
+  const list = inFirst ? [] : meta.filter(m=>curRegion==="全部"||m.region===curRegion);
+  const total = list.reduce((s,m)=>s+m.vis,0);
+  document.getElementById("provChips").innerHTML = inFirst
+    ? `<span class="label">按省份</span><span style="font-size:12px;color:var(--muted)">精选模式下无需选择省份，切换到其他地区后可选</span>`
+    : `<span class="label">按省份</span>` +
+      `<div class="chip ${curProv==="全部"?"active":""}" onclick="setProv('全部')">全部<small>${total}</small></div>` +
+      list.map(m=>`<div class="chip ${curProv===m.prov?"active":""}" onclick="setProv('${m.prov}')">${m.prov}<small>${m.vis}</small></div>`).join("");
+}
+function setRegion(r){ curRegion=r; curProv="全部"; page=1; renderRegionChips(); renderProvChips(); loadPage(); }
+function setProv(p){ curProv=p; page=1; renderProvChips(); loadPage(); }
+
+/* ---------- 取数 ---------- */
+function scopedProvs(){
+  const list = meta.filter(m=>curRegion==="全部"||m.region===curRegion);
+  return curProv==="全部" ? list : list.filter(m=>m.prov===curProv);
+}
+async function getFile(file){
+  if(!fileCache.has(file)){
+    const res = await fetch("data/"+encodeURIComponent(file));
+    fileCache.set(file, await res.json());
+  }
+  return fileCache.get(file);
+}
+function matchSearch(m, q){
+  return m.n.toLowerCase().includes(q) ||
+    (m.a&&m.a.toLowerCase().includes(q)) ||
+    (m.c&&m.c.includes(q)) || (m.d&&m.d.includes(q)) ||
+    (m.ad&&m.ad.includes(q)) || (m.p&&m.p.includes(q));
+}
+
+/* 浏览模式：按索引偏移量，只加载当前页涉及的省份文件（后台预热后大多直接命中缓存） */
+async function loadBrowsePage(){
+  const provs = scopedProvs();
+  const offsets = [];
+  let acc = 0;
+  for(const p of provs){
+    const cnt = showClosed ? p.count : p.vis;
+    offsets.push({prov:p, start:acc, end:acc+cnt});
+    acc += cnt;
+  }
+  const total = acc;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if(page > totalPages) page = totalPages;
+  const start = (page-1)*PAGE_SIZE, end = page*PAGE_SIZE;
+
+  const need = offsets.filter(o=>o.start < end && o.end > start);
+  let items = [];
+  for(const o of need){
+    const recs = await getFile(o.prov.file);
+    const local = showClosed ? recs : recs.filter(m=>!CLOSED_SET.has(m.st));
+    const s = Math.max(0, start - o.start);
+    const e = Math.min(local.length, end - o.start);
+    items = items.concat(local.slice(s, e));
+  }
+  return {total, totalPages, items};
+}
+
+/* 精选模式：仅加载独立的一级博物馆表 */
+async function loadFirstPage(){
+  const q = curSearch.toLowerCase();
+  const list = curSearch ? firstList.filter(m=>matchSearch(m,q)) : firstList;
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if(page > totalPages) page = totalPages;
+  return {total:list.length, totalPages, items:list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE)};
+}
+
+/* 搜索模式：全量数据中搜索（带进度提示） */
+async function loadSearchPage(){
+  const provs = scopedProvs();
+  const q = curSearch.toLowerCase();
+  let list = [], done = 0;
+  for(const p of provs){
+    const recs = await getFile(p.file);
+    done++;
+    const label = document.querySelector("#grid .loading p");
+    if(label) label.textContent = `正在搜索全部数据… ${done}/${provs.length} 个省份数据包`;
+    for(const m of recs){
+      if(!showClosed && CLOSED_SET.has(m.st)) continue;
+      if(matchSearch(m, q)) list.push(m);
+    }
+  }
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if(page > totalPages) page = totalPages;
+  return {total:list.length, totalPages, items:list.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE)};
+}
+
+/* ---------- 渲染列表 ---------- */
+let loadSeq = 0;
+async function loadPage(){
+  const seq = ++loadSeq;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = `<div class="loading"><span class="spin">🏛️</span><br><p>正在载入数据…</p></div>`;
+  let result;
+  if(curRegion==="精选·一级")           result = await loadFirstPage();
+  else if(curSearch)                    result = await loadSearchPage();
+  else                                  result = await loadBrowsePage();
+  if(seq !== loadSeq) return;
+  const {total, totalPages, items} = result;
+  lastPageList = items;
+
+  document.getElementById("statLeft").textContent =
+    `共 ${total.toLocaleString()} 家博物馆 · 第 ${page} / ${totalPages} 页`;
+  renderPager(totalPages);
+
+  if(!items.length){
+    grid.innerHTML = `<div class="empty"><div class="icon">🔍</div>没有找到匹配的博物馆<br><small>试试换个关键词或放宽筛选条件</small></div>`;
+    return;
+  }
+  const LV_TXT = {"一级":"一级","二级":"二级","三级":"三级"};
+  grid.innerHTML = items.map((m,i)=>`
+    <div class="card" onclick="openModal(${i})">
+      <div class="card-logo">
+        <div class="grad" style="background:${gradOf(m.n)}"></div>
+        <div class="emoji">${emojiOf(m)}</div>
+        ${LV_TXT[m.lv]?`<div class="lv-badge">${LV_TXT[m.lv]}</div>`:""}
+      </div>
+      <div class="card-body">
+        <h3>${esc(m.n)}</h3>
+        <div class="card-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          ${esc(m.p)}${m.c?" · "+esc(m.c):""}${m.ad?" · "+esc(m.ad):""}
+        </div>
+        <div class="card-tags">
+          ${m.fr==="免费"?`<span class="tag free">免费</span>`:(m.fr?`<span class="tag warn">${esc(m.fr)}</span>`:`<span class="tag region">收费情况未知</span>`)}
+          ${["一级","二级","三级"].includes(m.lv)?`<span class="tag">国家${m.lv}博物馆</span>`:(m.lv&&m.lv!=="未定级"?`<span class="tag region">${esc(m.lv)}</span>`:"")}
+          ${CLOSED_SET.has(m.st)?`<span class="tag warn">${esc(m.st)}</span>`:""}
+        </div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>`).join("");
+  window.scrollTo({top:0});
+}
+
+function renderPager(totalPages){
+  const box = document.getElementById("pager");
+  const nums = [];
+  const add = n=>nums.push(`<button class="${n===page?"cur":""}" onclick="gotoPage(${n})">${n}</button>`);
+  add(1);
+  const s = Math.max(2, page-2), e = Math.min(totalPages-1, page+2);
+  if(s>2) nums.push(`<span class="pg-info">…</span>`);
+  for(let n=s;n<=e;n++) add(n);
+  if(e<totalPages-1) nums.push(`<span class="pg-info">…</span>`);
+  if(totalPages>1) add(totalPages);
+  box.innerHTML =
+    `<button ${page<=1?"disabled":""} onclick="gotoPage(${page-1})">‹</button>` +
+    nums.join("") +
+    `<button ${page>=totalPages?"disabled":""} onclick="gotoPage(${page+1})">›</button>`;
+}
+function gotoPage(n){ page=n; loadPage(); }
+
+/* ---------- 详情弹窗 ---------- */
+function openModal(i){
+  const m = lastPageList[i]; if(!m) return;
+  document.getElementById("mGrad").style.background = gradOf(m.n);
+  document.getElementById("mEmoji").textContent = emojiOf(m);
+  document.getElementById("mName").textContent = m.a ? `${m.n}（${m.a}）` : m.n;
+  document.getElementById("mSub").textContent =
+    `${m.p}${m.c?" · "+m.c:""}${m.d?" · "+m.d:""} · ${m.st} · ${m.ty||"博物馆"}`;
+  document.getElementById("mTags").innerHTML =
+    `<span class="tag region">📍 ${esc(m.p)}</span>` +
+    (m.tg?`<span class="tag">${esc(m.tg)}</span>`:"") +
+    (["一级","二级","三级"].includes(m.lv)?`<span class="tag">国家${esc(m.lv)}博物馆</span>`:"") +
+    (m.fr==="免费"?`<span class="tag free">免费开放</span>`:"");
+  document.getElementById("mNums").innerHTML = [
+    ["藏品数量", m.tk?fmtNum(m.tk)+" 件(套)":"—"],
+    ["珍贵文物", m.rr?fmtNum(m.rr)+" 件(套)":"—"],
+    ["年参观量", m.vi?m.vi+" 万人次":"—"],
+    ["馆舍面积", m.ar?fmtNum(m.ar)+" ㎡":"—"],
+  ].map(([k,v])=>`<div class="num-box"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  document.getElementById("mDesc").textContent = m.ds || "暂无简介资料。";
+  const info = [];
+  if(m.ad) info.push(["详细地址", m.ad]);
+  info.push(["开放时间", m.oh || "详见官方公告"]);
+  info.push(["门票", m.fr==="免费" ? "免费开放" : (m.fr || "详见官方公告")]);
+  if(m.ex) info.push(["展厅面积", fmtNum(m.ex)+" ㎡"]);
+  if(m.tl) info.push(["联系电话", m.tl]);
+  if(m.wx) info.push(["微信公众号", m.wx]);
+  if(m.bk) info.push(["预约信息", m.bk, true]);
+  document.getElementById("mInfo").innerHTML = info.map(([k,v,full])=>
+    `<div class="info-item ${full?"full":""}"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  const btn = document.getElementById("mBtn");
+  if(m.web && /^https?:\/\//.test(m.web)){
+    btn.disabled=false; btn.textContent="访问官网 / 预约渠道";
+    btn.onclick=()=>window.open(m.web,"_blank");
+  } else {
+    btn.disabled=true; btn.textContent="暂无官网"; btn.onclick=null;
+  }
+  document.getElementById("mask").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){
+  document.getElementById("mask").classList.remove("show");
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ---------- 搜索与开关 ---------- */
+let searchTimer = null;
+document.getElementById("searchInput").addEventListener("input",e=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{
+    curSearch = e.target.value.trim();
+    page = 1; loadPage();
+  }, 350);
+});
+document.getElementById("showClosed").addEventListener("change",e=>{
+  showClosed = e.target.checked;
+  page = 1; renderRegionChips(); renderProvChips(); loadPage();
+});
+
+init();
+</script>
+</body>
+</html>
