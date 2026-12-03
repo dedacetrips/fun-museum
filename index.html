@@ -446,8 +446,6 @@ function openModal(i){
   document.getElementById("mNums").innerHTML = [
     ["i-layers","藏品数量", m.tk?fmtNum(m.tk)+" 件(套)":"—"],
     ["i-gem","珍贵文物", m.rr?fmtNum(m.rr)+" 件(套)":"—"],
-    ["i-users","年参观量", m.vi?m.vi+" 万人次":"—"],
-    ["i-ruler","馆舍面积", m.ar?fmtNum(m.ar)+" ㎡":"—"],
   ].map(([icon,k,v])=>`<div class="num-box"><svg class="ico"><use href="#${icon}"/></svg><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
   document.getElementById("mDesc").textContent = m.ds || "暂无简介资料。";
   const info = [];
