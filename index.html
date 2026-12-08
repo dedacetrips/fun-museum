@@ -29,6 +29,13 @@
   .search input:focus{border-color:var(--gold)}
   .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
 
+  /* 顶部三菜单 */
+  .tabs{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:8px;border-bottom:1px solid var(--line)}
+  .tab{padding:12px 26px;border:none;background:none;color:var(--muted);font-size:15px;cursor:pointer;position:relative;display:flex;align-items:center;gap:7px}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--gold2);font-weight:600}
+  .tab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--gold);border-radius:2px}
+
   .filters{max-width:1280px;margin:20px auto 0;padding:0 24px}
   .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
   .filter-row .label{font-size:13px;color:var(--muted);margin-right:6px;flex-shrink:0}
@@ -105,6 +112,28 @@
   .btn:disabled{opacity:.4;cursor:not-allowed}
   .btn:hover:not(:disabled){filter:brightness(1.1)}
 
+  /* ===== 展览页 ===== */
+  .ex-banner{max-width:860px;margin:16px auto 0;padding:0 24px;font-size:12px;color:var(--muted)}
+  .ex-banner span{color:var(--gold2)}
+  .ex-grid{max-width:860px;margin:14px auto 40px;padding:0 24px;display:flex;flex-direction:column;gap:12px}
+  .ex-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;gap:14px;padding:12px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .ex-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .ex-logo{width:86px;height:86px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0;position:relative;overflow:hidden}
+  .ex-logo .grad{position:absolute;inset:0}
+  .ex-logo .emoji{position:relative;z-index:1}
+  .ex-logo .ex-badge{position:absolute;left:0;bottom:0;z-index:2;font-size:10px;padding:3px 8px;border-radius:0 8px 0 0;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;gap:3px;font-weight:600}
+  .ex-logo .ex-badge.long{background:rgba(46,110,72,.9)}
+  .ex-logo .ex-badge.temp{background:rgba(160,90,40,.9)}
+  .ex-body{flex:1;min-width:0}
+  .ex-body h3{font-size:16px;line-height:1.4;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .ex-line{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .ex-hint{font-size:12px;color:var(--gold2);margin-top:4px}
+  .placeholder{max-width:860px;margin:60px auto;padding:24px;text-align:center;color:var(--muted)}
+  .placeholder .big{font-size:56px;margin-bottom:14px}
+  .placeholder h3{color:var(--text);margin-bottom:8px}
+  .inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:640px){.inline-fields{grid-template-columns:1fr}}
+
   footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}
 
   @media (max-width:640px){
@@ -155,6 +184,13 @@
   </div>
 </header>
 
+<nav class="tabs">
+  <button class="tab active" data-tab="museum" onclick="setTab('museum')"><svg class="ico sm"><use href="#i-building"/></svg>博物馆</button>
+  <button class="tab" data-tab="exhibition" onclick="setTab('exhibition')"><svg class="ico sm"><use href="#i-layers"/></svg>展览</button>
+  <button class="tab" data-tab="activity" onclick="setTab('activity')"><svg class="ico sm"><use href="#i-calendar"/></svg>活动</button>
+</nav>
+
+<div id="view-museum">
 <div class="filters">
   <div class="filter-row" id="regionChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 按地区</span></div>
   <div class="filter-row" id="provChips"><span class="label"><svg class="ico sm"><use href="#i-pin"/></svg> 按省份</span></div>
@@ -173,7 +209,26 @@
 
 <main class="grid" id="grid"><div class="loading"><span class="spin">🏛️</span><br>正在载入数据…</div></main>
 <div class="sentinel" id="sentinel"><svg class="ico sm"><use href="#i-arrow-down"/></svg> 继续下拉加载更多</div>
+</div><!-- /view-museum -->
 
+<div id="view-exhibition" style="display:none">
+  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 展览数据为 <span>示例数据</span>（24 条），可按类型筛选；提供真实展览数据后可整表替换。</div>
+  <div class="filters" style="margin-bottom:8px">
+    <div class="filter-row" id="exChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 展览类型</span></div>
+  </div>
+  <div class="stats" style="max-width:860px"><span id="exStat"></span></div>
+  <div class="ex-grid" id="exGrid"></div>
+</div>
+
+<div id="view-activity" style="display:none">
+  <div class="placeholder">
+    <div class="big"><svg class="ico" style="width:56px;height:56px"><use href="#i-calendar"/></svg></div>
+    <h3>活动页面设计中</h3>
+    <p>后续将在这里展示讲座、研学、工作坊等博物馆活动。</p>
+  </div>
+</div>
+
+<!-- 博物馆详情弹窗 -->
 <!-- 详情弹窗 -->
 <div class="modal-mask" id="mask" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -190,9 +245,34 @@
       <div class="sec"><h4><svg class="ico sm"><use href="#i-chart"/></svg> 核心数据</h4><div class="num-row" id="mNums"></div></div>
       <div class="sec"><h4><svg class="ico sm"><use href="#i-book"/></svg> 简介</h4><p id="mDesc"></p></div>
       <div class="sec"><h4><svg class="ico sm"><use href="#i-info"/></svg> 参观信息</h4><div class="info-grid" id="mInfo"></div></div>
+      <div class="sec" id="mExSec" style="display:none"><h4><svg class="ico sm"><use href="#i-layers"/></svg> 馆内展览</h4><div id="mExList"></div></div>
       <div class="modal-foot">
         <button class="btn" onclick="closeModal()">关闭</button>
         <button class="btn primary" id="mBtn"><svg class="ico sm"><use href="#i-globe"/></svg> 访问官网 / 预约渠道</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 展览详情弹窗 -->
+<div class="modal-mask" id="exMask" onclick="if(event.target===this)closeExModal()">
+  <div class="modal">
+    <div class="modal-hero">
+      <button class="close-x" onclick="closeExModal()"><svg class="ico sm"><use href="#i-close"/></svg></button>
+      <div class="big" id="exHero" style="position:relative;overflow:hidden"><div class="grad" id="exGrad"></div><span id="exEmoji" style="position:relative;z-index:1"></span></div>
+      <div>
+        <h2 id="exName"></h2>
+        <div class="sub" id="exSub"></div>
+        <div class="card-tags" id="exTags" style="margin-top:9px"></div>
+      </div>
+    </div>
+    <div class="modal-content">
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-calendar"/></svg> 展览时间</h4><div class="inline-fields" id="exDates"></div></div>
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-ticket"/></svg> 费用与主办</h4><div class="inline-fields" id="exMeta"></div></div>
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-book"/></svg> 简介</h4><p id="exDesc"></p></div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeExModal()">关闭</button>
+        <button class="btn primary" id="exBtn"><svg class="ico sm"><use href="#i-globe"/></svg> 查看详情链接</button>
       </div>
     </div>
   </div>
@@ -209,6 +289,9 @@ const CLOSED_SET = new Set(["已注销","已撤销","暂停营业"]);
 /* ---------- 状态 ---------- */
 let meta = [];                 // [{prov,file,region,count,vis}]
 let firstList = [];            // 国家一级博物馆独立表
+let exhibitions = [];          // 展览（示例数据）
+let curTab = "museum";
+let exFilter = "全部";
 let curRegion = "精选·一级";   // 默认展示一级精选
 let curProv = "全部";
 let curSearch = "";
@@ -246,12 +329,14 @@ function esc(s){
 
 /* ---------- 初始化 ---------- */
 async function init(){
-  const [metaRes, firstRes] = await Promise.all([
+  const [metaRes, firstRes, exRes] = await Promise.all([
     fetch("data/index.json"),
-    fetch("data/first.json")
+    fetch("data/first.json"),
+    fetch("data/exhibitions.json")
   ]);
   meta = await metaRes.json();
   firstList = await firstRes.json();
+  exhibitions = await exRes.json();
   fileCache.set("first.json", firstList);
   renderRegionChips();
   renderProvChips();
@@ -276,6 +361,84 @@ async function preloadInBackground(){
   }
   bar.innerHTML = `全部 13,512 家数据已就绪 ✓`;
   preloading = false;
+}
+
+/* ---------- 三个菜单切换 ---------- */
+function setTab(tab){
+  curTab = tab;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+  ["museum","exhibition","activity"].forEach(t=>
+    document.getElementById("view-"+t).style.display = (t===tab?"block":"none"));
+  const input = document.getElementById("searchInput");
+  input.placeholder = tab==="museum" ? "搜索博物馆名称 / 城市 / 地址…" : (tab==="exhibition" ? "搜索展览名称 / 博物馆…" : "搜索…");
+  if(tab==="exhibition") renderExhibitions();
+}
+
+/* ---------- 展览页 ---------- */
+const EX_GRADS = [
+ "linear-gradient(135deg,#7a3a5a,#c98aa0)","linear-gradient(135deg,#2a5a6a,#5aa0b0)",
+ "linear-gradient(135deg,#6a4a2a,#b08a4a)","linear-gradient(135deg,#3a6a4a,#6aaa8a)"];
+function exGrad(s){ let h=0; for(const ch of s) h=(h*31+ch.codePointAt(0))>>>0; return EX_GRADS[h%EX_GRADS.length]; }
+function renderExChips(){
+  document.getElementById("exChips").innerHTML =
+    `<span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 展览类型</span>` +
+    ["全部","长期","临时"].map(t=>{
+      const n = t==="全部" ? exhibitions.length : exhibitions.filter(e=>e.type===t).length;
+      return `<div class="chip ${exFilter===t?"active":""}" onclick="setExFilter('${t}')">${t}<small>${n}</small></div>`;
+    }).join("");
+}
+function setExFilter(t){ exFilter=t; renderExChips(); renderExhibitions(); }
+function exhibitionMatches(e, q){
+  return !q || e.name.toLowerCase().includes(q) || e.museum.toLowerCase().includes(q) || e.curator.toLowerCase().includes(q);
+}
+function renderExhibitions(){
+  renderExChips();
+  const q = curSearch.toLowerCase();
+  const list = exhibitions.filter(e=>(exFilter==="全部"||e.type===exFilter) && exhibitionMatches(e,q));
+  document.getElementById("exStat").textContent = `共 ${list.length} 个展览${curSearch?"（搜索结果）":"（示例数据）"}`;
+  document.getElementById("exGrid").innerHTML = list.length ? list.map((e,i)=>`
+    <div class="ex-card" onclick="openExModal(${exhibitions.indexOf(e)})">
+      <div class="ex-logo">
+        <div class="grad" style="background:${exGrad(e.name)}"></div>
+        <div class="emoji">${e.type==="长期"?"🖼️":"🎨"}</div>
+        <div class="ex-badge ${e.type==="长期"?"long":"temp"}"><svg class="ico sm"><use href="#${e.type==="长期"?"i-check":"i-clock"}"/></svg>${e.type}</div>
+      </div>
+      <div class="ex-body">
+        <h3>${esc(e.name)}</h3>
+        <div class="ex-line"><svg class="ico sm"><use href="#i-calendar"/></svg>${esc(e.start)} — ${esc(e.end)}</div>
+        <div class="ex-line"><svg class="ico sm"><use href="#i-building"/></svg>${esc(e.museum)}</div>
+        <div class="ex-hint">查看详情 →</div>
+      </div>
+    </div>`).join("") : `<div class="empty"><div class="icon">🔍</div>没有找到匹配的展览</div>`;
+}
+function openExModal(i){
+  const e = exhibitions[i]; if(!e) return;
+  document.getElementById("exGrad").style.background = exGrad(e.name);
+  document.getElementById("exEmoji").textContent = e.type==="长期"?"🖼️":"🎨";
+  document.getElementById("exName").textContent = e.name;
+  document.getElementById("exSub").textContent = `${e.museum} · ${e.type}展览`;
+  document.getElementById("exTags").innerHTML =
+    `<span class="tag ${e.type==="长期"?"free":""}"><svg class="ico sm"><use href="#${e.type==="长期"?"i-check":"i-clock"}"/></svg>${e.type}展览</span>` +
+    (e.fee==="免费"?`<span class="tag free"><svg class="ico sm"><use href="#i-ticket"/></svg>免费</span>`:`<span class="tag warn"><svg class="ico sm"><use href="#i-ticket"/></svg>${esc(e.fee)}</span>`);
+  document.getElementById("exDates").innerHTML = [
+    ["i-calendar","开始日期",e.start],["i-calendar","结束日期",e.end]
+  ].map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  document.getElementById("exMeta").innerHTML = [
+    ["i-building","主办单位",e.organizer],["i-layers","承办单位",e.coorganizer],
+    ["i-users","协办单位",e.supporter],["i-medal","策展人",e.curator],
+    ["i-ticket","费用",e.fee]
+  ].map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v||"—")}</div></div>`).join("");
+  document.getElementById("exDesc").textContent = e.desc || "暂无简介。";
+  const btn = document.getElementById("exBtn");
+  if(/^https?:\/\//.test(e.link)){
+    btn.disabled=false; btn.onclick=()=>window.open(e.link,"_blank");
+  }else{ btn.disabled=true; btn.onclick=null; }
+  document.getElementById("exMask").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeExModal(){
+  document.getElementById("exMask").classList.remove("show");
+  document.body.style.overflow="";
 }
 
 /* ---------- 筛选 chips ---------- */
@@ -458,6 +621,17 @@ function openModal(i){
   if(m.bk) info.push(["i-calendar","预约信息", m.bk, true]);
   document.getElementById("mInfo").innerHTML = info.map(([icon,k,v,full])=>
     `<div class="info-item ${full?"full":""}"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  // 馆内展览（示例数据按馆名关联）
+  const base = m.n.replace(/（.*?）/g,"");
+  const exs = exhibitions.filter(e=>e.museum===m.n || e.museum.includes(base));
+  const exSec = document.getElementById("mExSec");
+  exSec.style.display = exs.length ? "block" : "none";
+  document.getElementById("mExList").innerHTML = exs.map(e=>`
+    <div class="ex-line" style="cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line)" onclick="closeModal();setTab('exhibition');openExModal(${exhibitions.indexOf(e)})">
+      <svg class="ico sm"><use href="#i-layers"/></svg>
+      <span style="color:var(--text);flex:1">${esc(e.name)}</span>
+      <span style="color:var(--gold2)">${esc(e.start)} — ${esc(e.end)} ›</span>
+    </div>`).join("");
   const btn = document.getElementById("mBtn");
   if(m.web && /^https?:\/\//.test(m.web)){
     btn.disabled=false; btn.innerHTML='<svg class="ico sm"><use href="#i-globe"/></svg> 访问官网 / 预约渠道';
@@ -472,7 +646,9 @@ function closeModal(){
   document.getElementById("mask").classList.remove("show");
   document.body.style.overflow="";
 }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeModal(); closeExModal(); }
+});
 
 /* ---------- 搜索与开关 ---------- */
 let searchTimer = null;
@@ -480,6 +656,7 @@ document.getElementById("searchInput").addEventListener("input",e=>{
   clearTimeout(searchTimer);
   searchTimer = setTimeout(()=>{
     curSearch = e.target.value.trim();
+    if(curTab==="exhibition"){ renderExhibitions(); return; }
     page = 1; loadPage();
   }, 350);
 });
