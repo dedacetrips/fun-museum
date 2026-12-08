@@ -253,7 +253,7 @@
 </div><!-- /view-museum -->
 
 <div id="view-exhibition" style="display:none">
-  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 展览数据为 <span>示例数据</span>（24 条），可按类型筛选；提供真实展览数据后可整表替换。</div>
+  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 展览数据来源：<span>国家文物局「看展览·博物馆展讯速览」</span>（2025.9–2026.12，279 条）</div>
   <div class="filters" style="margin-bottom:8px">
     <div class="filter-row" id="exChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 展览类型</span></div>
   </div>
@@ -331,7 +331,7 @@ const CLOSED_SET = new Set(["已注销","已撤销","暂停营业"]);
 /* ---------- 状态 ---------- */
 let meta = [];                 // [{prov,file,region,count,vis}]
 let firstList = [];            // 国家一级博物馆独立表
-let exhibitions = [];          // 展览（示例数据）
+let exhibitions = [];          // 展览（国家文物局展讯数据）
 let levelStats = {};           // 省份 -> {一级:n,二级:n,三级:n,未定级:n}
 let mapData = null;            // 地图 SVG 路径
 let curTab = "museum";
@@ -525,7 +525,7 @@ function renderExhibitions(){
   renderExChips();
   const q = curSearch.toLowerCase();
   const list = exhibitions.filter(e=>(exFilter==="全部"||e.type===exFilter) && exhibitionMatches(e,q));
-  document.getElementById("exStat").textContent = `共 ${list.length} 个展览${curSearch?"（搜索结果）":"（示例数据）"}`;
+  document.getElementById("exStat").textContent = `共 ${list.length} 个展览${curSearch?"（搜索结果）":""}`;
   document.getElementById("exGrid").innerHTML = list.length ? list.map((e,i)=>`
     <div class="ex-card" onclick="openExModal(${exhibitions.indexOf(e)})">
       <div class="ex-logo">
@@ -553,11 +553,14 @@ function openExModal(i){
   document.getElementById("exDates").innerHTML = [
     ["i-calendar","开始日期",e.start],["i-calendar","结束日期",e.end]
   ].map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
-  document.getElementById("exMeta").innerHTML = [
+  const exMeta = [
     ["i-building","主办单位",e.organizer],["i-layers","承办单位",e.coorganizer],
     ["i-users","协办单位",e.supporter],["i-medal","策展人",e.curator],
     ["i-ticket","费用",e.fee]
-  ].map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v||"—")}</div></div>`).join("");
+  ].filter(([icon,k,v])=>v && v!=="—");
+  document.getElementById("exMeta").innerHTML =
+    (exMeta.length ? exMeta.map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("")
+      : `<div class="info-item full"><div class="k"><svg class="ico sm"><use href="#i-info"/></svg>主办信息</div><div class="v">详见官方展览页面</div></div>`);
   document.getElementById("exDesc").textContent = e.desc || "暂无简介。";
   const btn = document.getElementById("exBtn");
   if(/^https?:\/\//.test(e.link)){
@@ -828,7 +831,7 @@ function openModal(i){
   if(m.bk) info.push(["i-calendar","预约信息", m.bk, true]);
   document.getElementById("mInfo").innerHTML = info.map(([icon,k,v,full])=>
     `<div class="info-item ${full?"full":""}"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
-  // 馆内展览（示例数据按馆名关联）
+  // 馆内展览（按馆名关联）
   const base = m.n.replace(/（.*?）/g,"");
   const exs = exhibitions.filter(e=>e.museum===m.n || e.museum.includes(base));
   const exSec = document.getElementById("mExSec");
