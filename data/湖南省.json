@@ -2763,7 +2763,7 @@
   "ar": 1673,
   "ex": 0,
   "tl": "",
-  "web": "",
+  "web": "https://www.hnmuseum.com/",
   "wx": "",
   "bk": "",
   "_src": "ncha2026",
@@ -3083,7 +3083,8 @@
   "tel": "073184514630",
   "email": "web@hnmuseum.com",
   "found": "1951-03-01",
-  "lv2025": "一级"
+  "lv2025": "一级",
+  "logo": "logos/湖南省博物馆.jpg"
  },
  {
   "n": "湖南省藏福美术馆",

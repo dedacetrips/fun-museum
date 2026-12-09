@@ -87,6 +87,7 @@
   .card-logo{width:86px;height:86px;border-radius:12px;flex-shrink:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px}
   .card-logo .grad{position:absolute;inset:0}
   .card-logo .emoji{position:relative;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+  .card-logo .logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;z-index:1}
   .card-logo .lv-badge{position:absolute;left:0;bottom:0;z-index:2;font-size:10px;padding:3px 8px;border-radius:0 8px 0 0;background:rgba(0,0,0,.6);color:var(--gold2);font-weight:600;letter-spacing:1px;display:flex;align-items:center;gap:3px}
   /* 右侧信息 */
   .card-body{padding:2px 0;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
@@ -113,6 +114,7 @@
   .modal-hero .big{width:78px;height:78px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0;position:relative;overflow:hidden}
   .modal-hero .big .grad{position:absolute;inset:0}
   .modal-hero .big span{position:relative;z-index:1}
+  .modal-hero .big .logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;z-index:2}
   .modal-hero h2{font-size:22px;margin-bottom:5px;line-height:1.4}
   .modal-hero .sub{color:var(--muted);font-size:13px}
   .close-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
@@ -282,7 +284,7 @@
     <div class="modal-hero" id="mHero">
       <button class="close-x" onclick="closeModal()"><svg class="ico sm"><use href="#i-close"/></svg></button>
       <button class="star-btn" id="mFavBtn" style="top:14px;right:58px;width:34px;height:34px" onclick="toggleFavModal()"><svg class="ico lg"><use href="#i-star"/></svg></button>
-      <div class="big"><div class="grad" id="mGrad"></div><span id="mEmoji"></span></div>
+      <div class="big"><div class="grad" id="mGrad"></div><span id="mEmoji"></span><img class="logo-img" id="mLogo" alt="" style="display:none"></div>
       <div>
         <h2 id="mName"></h2>
         <div class="sub" id="mSub"></div>
@@ -736,6 +738,7 @@ function cardHTML(m, i){
       <div class="card-logo">
         <div class="grad" style="background:${gradOf(m.n)}"></div>
         <div class="emoji">${emojiOf(m)}</div>
+        ${m.logo?`<img class="logo-img" src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">`:""}
         ${["一级","二级","三级"].includes(m.lv)?`<div class="lv-badge"><svg class="ico sm"><use href="#i-medal"/></svg>${m.lv}</div>`:""}
       </div>
       <div class="card-body">
@@ -828,6 +831,17 @@ function openModal(i){
   curModalM = m; updateFavBtn();
   document.getElementById("mGrad").style.background = gradOf(m.n);
   document.getElementById("mEmoji").textContent = emojiOf(m);
+  const mLogo = document.getElementById("mLogo");
+  mLogo.onerror = () => { mLogo.style.display = "none"; };
+  if (m.logo) {
+    mLogo.onload = () => { mLogo.style.display = "block"; };
+    mLogo.style.display = "none";
+    mLogo.src = m.logo;
+  } else {
+    mLogo.onload = null;
+    mLogo.removeAttribute("src");
+    mLogo.style.display = "none";
+  }
   document.getElementById("mName").textContent = m.a ? `${m.n}（${m.a}）` : m.n;
   document.getElementById("mSub").textContent =
     `${m.p}${m.c?" · "+m.c:""}${m.d?" · "+m.d:""} · ${m.st} · ${m.ty||"博物馆"}`;
