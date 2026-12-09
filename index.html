@@ -235,7 +235,7 @@
   </div>
 </div>
 
-<div class="notice" id="notice"><svg class="ico sm"><use href="#i-info"/></svg> 当前展示的是 <b>国家一级博物馆精选</b>（204 家）。点击上方任意地区 / 省份，或使用搜索，即可浏览全部 13,000+ 家博物馆。</div>
+<div class="notice" id="notice"><svg class="ico sm"><use href="#i-info"/></svg> 加载中…</div>
 
 <div class="stats">
   <span id="statLeft">加载中…</span>
@@ -327,7 +327,7 @@
   </div>
 </div>
 
-<footer>博物之境 · 收录全国 13,000+ 家博物馆</footer>
+<footer>博物之境 · 收录全国博物馆名录数据（国家文物局）</footer>
 
 <script>
 /* ---------- 常量 ---------- */
@@ -495,7 +495,8 @@ async function preloadInBackground(){
     preloaded++;
     bar.innerHTML = `后台资源加载中 <b>${preloaded}/${meta.length}</b>`;
   }
-  bar.innerHTML = `全部 13,512 家数据已就绪 ✓`;
+  const totalAll = meta.reduce((s,p)=>s+(p.count||0),0);
+  bar.innerHTML = `全部 ${totalAll.toLocaleString()} 家数据已就绪 ✓`;
   preloading = false;
 }
 
@@ -608,7 +609,7 @@ function renderRegionChips(){
   const notice = document.getElementById("notice");
   notice.style.display = (curRegion==="精选·一级" || favOnly) ? "block" : "none";
   if(favOnly) notice.innerHTML = `<svg class="ico sm"><use href="#i-star"/></svg> 当前展示 <b>我的收藏</b>（${favSet.size} 家）。点击卡片上的 ☆ 可收藏或取消收藏。`;
-  else notice.innerHTML = `<svg class="ico sm"><use href="#i-info"/></svg> 当前展示的是 <b>国家一级博物馆精选</b>（204 家）。点击上方任意地区 / 省份，或使用搜索，即可浏览全部 13,000+ 家博物馆。`;
+  else notice.innerHTML = `<svg class="ico sm"><use href="#i-info"/></svg> 当前展示的是 <b>国家一级博物馆精选</b>（${firstList.length} 家）。点击上方任意地区 / 省份，或使用搜索，即可浏览全部 ${meta.reduce((s,p)=>s+(p.count||0),0).toLocaleString()} 家博物馆。`;
 }
 function renderProvChips(){
   const inFirst = curRegion==="精选·一级";

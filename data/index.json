@@ -3,203 +3,203 @@
   "prov": "北京市",
   "file": "北京市.json",
   "region": "华北",
-  "count": 459,
+  "count": 476,
   "vis": 435
  },
  {
   "prov": "河北省",
   "file": "河北省.json",
   "region": "华北",
-  "count": 564,
+  "count": 617,
   "vis": 556
  },
  {
   "prov": "山西省",
   "file": "山西省.json",
   "region": "华北",
-  "count": 392,
+  "count": 400,
   "vis": 374
  },
  {
   "prov": "内蒙古自治区",
   "file": "内蒙古自治区.json",
   "region": "华北",
-  "count": 353,
+  "count": 356,
   "vis": 329
  },
  {
   "prov": "天津市",
   "file": "天津市.json",
   "region": "华北",
-  "count": 152,
+  "count": 155,
   "vis": 142
  },
  {
   "prov": "辽宁省",
   "file": "辽宁省.json",
   "region": "东北",
-  "count": 377,
+  "count": 394,
   "vis": 356
  },
  {
   "prov": "黑龙江省",
   "file": "黑龙江省.json",
   "region": "东北",
-  "count": 358,
+  "count": 362,
   "vis": 344
  },
  {
   "prov": "吉林省",
   "file": "吉林省.json",
   "region": "东北",
-  "count": 190,
+  "count": 192,
   "vis": 187
  },
  {
   "prov": "山东省",
   "file": "山东省.json",
   "region": "华东",
-  "count": 1658,
+  "count": 1707,
   "vis": 1593
  },
  {
   "prov": "浙江省",
   "file": "浙江省.json",
   "region": "华东",
-  "count": 1446,
+  "count": 1462,
   "vis": 984
  },
  {
   "prov": "江苏省",
   "file": "江苏省.json",
   "region": "华东",
-  "count": 1021,
+  "count": 1028,
   "vis": 976
  },
  {
   "prov": "安徽省",
   "file": "安徽省.json",
   "region": "华东",
-  "count": 444,
+  "count": 453,
   "vis": 425
  },
  {
   "prov": "江西省",
   "file": "江西省.json",
   "region": "华东",
-  "count": 451,
+  "count": 457,
   "vis": 423
  },
  {
   "prov": "福建省",
   "file": "福建省.json",
   "region": "华东",
-  "count": 410,
+  "count": 415,
   "vis": 398
  },
  {
   "prov": "上海市",
   "file": "上海市.json",
   "region": "华东",
-  "count": 333,
+  "count": 338,
   "vis": 320
  },
  {
   "prov": "河南省",
   "file": "河南省.json",
   "region": "华中",
-  "count": 745,
+  "count": 753,
   "vis": 717
  },
  {
   "prov": "湖北省",
   "file": "湖北省.json",
   "region": "华中",
-  "count": 475,
+  "count": 480,
   "vis": 460
  },
  {
   "prov": "湖南省",
   "file": "湖南省.json",
   "region": "华中",
-  "count": 428,
+  "count": 432,
   "vis": 387
  },
  {
   "prov": "广东省",
   "file": "广东省.json",
   "region": "华南",
-  "count": 972,
+  "count": 987,
   "vis": 945
  },
  {
   "prov": "广西壮族自治区",
   "file": "广西壮族自治区.json",
   "region": "华南",
-  "count": 288,
+  "count": 294,
   "vis": 277
  },
  {
   "prov": "海南省",
   "file": "海南省.json",
   "region": "华南",
-  "count": 124,
+  "count": 133,
   "vis": 123
  },
  {
   "prov": "四川省",
   "file": "四川省.json",
   "region": "西南",
-  "count": 728,
+  "count": 740,
   "vis": 706
  },
  {
   "prov": "云南省",
   "file": "云南省.json",
   "region": "西南",
-  "count": 295,
+  "count": 301,
   "vis": 286
  },
  {
   "prov": "重庆市",
   "file": "重庆市.json",
   "region": "西南",
-  "count": 237,
+  "count": 248,
   "vis": 225
  },
  {
   "prov": "贵州省",
   "file": "贵州省.json",
   "region": "西南",
-  "count": 228,
+  "count": 235,
   "vis": 221
  },
  {
   "prov": "西藏自治区",
   "file": "西藏自治区.json",
   "region": "西南",
-  "count": 44,
+  "count": 47,
   "vis": 44
  },
  {
   "prov": "陕西省",
   "file": "陕西省.json",
   "region": "西北",
-  "count": 558,
+  "count": 567,
   "vis": 538
  },
  {
   "prov": "甘肃省",
   "file": "甘肃省.json",
   "region": "西北",
-  "count": 444,
+  "count": 467,
   "vis": 436
  },
  {
   "prov": "新疆维吾尔自治区",
   "file": "新疆维吾尔自治区.json",
   "region": "西北",
-  "count": 243,
+  "count": 272,
   "vis": 235
  },
  {
@@ -220,7 +220,7 @@
   "prov": "新疆生产建设兵团",
   "file": "新疆生产建设兵团.json",
   "region": "西北",
-  "count": 19,
+  "count": 20,
   "vis": 18
  },
  {
