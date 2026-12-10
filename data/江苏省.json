@@ -6444,7 +6444,8 @@
     "wx_name": [
       "南京博物院"
     ],
-    "wxid": []
+    "wxid": [],
+    "logo": "logos/南京博物院.jpg"
   },
   {
     "n": "南京长风堂博物馆",
@@ -11443,7 +11444,8 @@
     "email": "webmaster@szmuseum.com",
     "found": "1959-12-31",
     "lv2025": "一级",
-    "_merged": true
+    "_merged": true,
+    "logo": "logos/苏州博物馆.jpg"
   },
   {
     "n": "苏州呈辉艺术馆",

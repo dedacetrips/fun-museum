@@ -1261,7 +1261,8 @@
       "南京博物院"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南京博物院.jpg"
   },
   {
     "n": "南京城墙博物馆",
@@ -1518,7 +1519,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/苏州博物馆.jpg"
   },
   {
     "n": "苏州丝绸博物馆",
@@ -3198,7 +3200,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/长沙市博物馆.jpg"
   },
   {
     "n": "湖南博物院（湖南省文物鉴定中心）",
@@ -10121,7 +10124,8 @@
     "wxid": [
       "zgnhmuseum"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国（海南）南海博物馆.jpg"
   },
   {
     "n": "澄江化石地世界自然遗产博物馆（云南省自然博物馆）",
@@ -11050,7 +11054,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/重庆三峡移民纪念馆.jpg"
   },
   {
     "n": "重庆中国三峡博物馆（重庆博物馆）",
