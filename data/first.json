@@ -30,7 +30,8 @@
       "八路军太行纪念馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/八路军太行纪念馆.jpg"
   },
   {
     "n": "大同市博物馆",
@@ -63,7 +64,8 @@
     "wxid": [
       "datongmuseum"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/大同市博物馆.jpg"
   },
   {
     "n": "临汾市博物馆",
@@ -128,7 +130,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/山西博物院.jpg"
   },
   {
     "n": "山西地质博物馆",
@@ -318,7 +321,8 @@
     "_src": "nb2025",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/山西自然博物馆（山西地质博物馆）.jpg"
   },
   {
     "n": "敦煌研究院",
@@ -420,7 +424,8 @@
       "这里是甘博"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/甘肃省博物馆.jpg"
   },
   {
     "n": "和政古动物化石博物馆",
@@ -487,7 +492,8 @@
       "兰州市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/兰州市博物馆.jpg"
   },
   {
     "n": "临夏回族自治州彩陶馆（州博物馆）",
@@ -518,7 +524,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/临夏回族自治州彩陶馆（州博物馆）.jpg"
   },
   {
     "n": "平凉市博物馆",
@@ -551,7 +558,8 @@
       "平凉博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/平凉市博物馆.jpg"
   },
   {
     "n": "天水市博物馆（天水市伏羲文化博物馆）",
@@ -650,7 +658,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/安徽博物院.jpg"
   },
   {
     "n": "安徽楚文化博物馆（寿县博物馆）",
@@ -748,7 +757,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/安徽中国徽州文化博物馆.jpg"
   },
   {
     "n": "安庆博物馆",
@@ -812,7 +822,8 @@
       "蚌埠市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/蚌埠市博物馆.jpg"
   },
   {
     "n": "阜阳市博物馆",
@@ -843,7 +854,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/阜阳市博物馆.jpg"
   },
   {
     "n": "淮北市博物馆",
@@ -1003,7 +1015,8 @@
       "新疆博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/新疆维吾尔自治区博物馆.jpg"
   },
   {
     "n": "吐鲁番市文博院",
@@ -1393,7 +1406,8 @@
       "南京梅园新村纪念馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南京市博物总馆（中共代表团梅园新村纪念馆）.jpg"
   },
   {
     "n": "南京中国科举博物馆",
@@ -1422,7 +1436,8 @@
       "南京中国科举博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南京中国科举博物馆.jpg"
   },
   {
     "n": "南通博物苑",
@@ -1453,7 +1468,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南通博物苑.jpg"
   },
   {
     "n": "侵华日军南京大屠杀遇难同胞纪念馆",
@@ -1551,7 +1567,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/苏州丝绸博物馆.jpg"
   },
   {
     "n": "苏州吴文化博物馆",
@@ -1681,7 +1698,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/徐州博物馆.jpg"
   },
   {
     "n": "扬州博物馆",
@@ -1714,7 +1732,8 @@
       "扬州博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/扬州博物馆.jpg"
   },
   {
     "n": "扬州中国大运河博物馆",
@@ -1812,7 +1831,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/雨花台烈士纪念馆.jpg"
   },
   {
     "n": "镇江博物馆",
@@ -1910,7 +1930,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南京科举博物馆.jpg"
   },
   {
     "n": "盐城中国海盐博物馆(盐城市博物馆）",
@@ -2233,7 +2254,8 @@
       "沈阳故宫博物院"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/沈阳故宫博物院.jpg"
   },
   {
     "n": "福建博物院",
@@ -2264,7 +2286,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/福建博物院.jpg"
   },
   {
     "n": "福建省泉州海外交通史博物馆",
@@ -2654,7 +2677,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/黑龙江省博物馆.jpg"
   },
   {
     "n": "黑龙江省民族博物馆",
@@ -2751,7 +2775,8 @@
     "wxid": [
       "baotoumuseum"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/包头博物馆.jpg"
   },
   {
     "n": "赤峰博物馆",
@@ -2778,7 +2803,8 @@
     "bk": "前台电话0476-8255185",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/赤峰博物馆.jpg"
   },
   {
     "n": "鄂尔多斯市博物院",
@@ -2876,7 +2902,8 @@
       "内蒙古博物院"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/内蒙古博物院.jpg"
   },
   {
     "n": "内蒙古自然博物馆",
@@ -2971,7 +2998,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/赤峰博物院.jpg"
   },
   {
     "n": "呼和浩特博物院",
@@ -3003,7 +3031,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/呼和浩特博物院.jpg"
   },
   {
     "n": "平津战役纪念馆",
@@ -3034,7 +3063,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/平津战役纪念馆.jpg"
   },
   {
     "n": "天津博物馆",
@@ -3068,7 +3098,8 @@
       "天津博物馆TJM"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/天津博物馆.jpg"
   },
   {
     "n": "天津自然博物馆（北疆博物院）",
@@ -3102,7 +3133,8 @@
       "天津自然博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/天津自然博物馆（北疆博物院）.jpg"
   },
   {
     "n": "周恩来邓颖超纪念馆",
@@ -3230,7 +3262,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/湖南博物院（湖南省文物鉴定中心）.jpg"
   },
   {
     "n": "湖南省博物馆",
@@ -3590,7 +3623,8 @@
       "杜甫草堂博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/成都杜甫草堂博物馆.jpg"
   },
   {
     "n": "成都金沙遗址博物馆",
@@ -3657,7 +3691,8 @@
       "成都武侯祠"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/成都武侯祠博物馆.jpg"
   },
   {
     "n": "邓小平故居陈列馆",
@@ -3759,7 +3794,8 @@
       "三苏祠博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/眉山三苏祠博物馆.jpg"
   },
   {
     "n": "三星堆博物馆",
@@ -3790,7 +3826,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/三星堆博物馆.jpg"
   },
   {
     "n": "四川博物院",
@@ -3821,7 +3858,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/四川博物院.jpg"
   },
   {
     "n": "四川大学博物馆",
@@ -4014,7 +4052,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/自贡市盐业历史博物馆.jpg"
   },
   {
     "n": "四川广汉三星堆博物馆",
@@ -4042,7 +4081,8 @@
     "_src": "ncha2026",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/四川广汉三星堆博物馆.jpg"
   },
   {
     "n": "贵州省博物馆",
@@ -4304,7 +4344,8 @@
       "广东革博"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/广东革命历史博物馆(广州近代史博物馆).jpg"
   },
   {
     "n": "广东海上丝绸之路博物馆",
@@ -4401,7 +4442,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/广东省博物馆（广州鲁迅纪念馆）.jpg"
   },
   {
     "n": "广东中国客家博物馆",
@@ -4568,7 +4610,8 @@
       "南越王博物院南小越"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南越王博物院.jpg"
   },
   {
     "n": "深圳博物馆",
@@ -4599,7 +4642,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/深圳博物馆.jpg"
   },
   {
     "n": "孙中山大元帅府纪念馆",
@@ -4632,7 +4676,8 @@
       "孙中山大元帅府纪念馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/孙中山大元帅府纪念馆.jpg"
   },
   {
     "n": "孙中山故居纪念馆",
@@ -4792,7 +4837,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宁夏回族自治区博物馆.jpg"
   },
   {
     "n": "宁夏回族自治区固原博物馆",
@@ -4825,7 +4871,8 @@
       "宁夏固原博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宁夏回族自治区固原博物馆.jpg"
   },
   {
     "n": "西夏陵博物馆",
@@ -4890,7 +4937,8 @@
     "wxid": [
       "qhzwhbwy"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/青海藏医药文化博物馆.jpg"
   },
   {
     "n": "青海省博物馆",
@@ -4921,7 +4969,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/青海省博物馆.jpg"
   },
   {
     "n": "西藏博物馆",
@@ -4986,7 +5035,8 @@
       "微杭博"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/杭州博物馆（杭州博物院（筹））.jpg"
   },
   {
     "n": "杭州工艺美术博物馆（杭州中国刀剪剑博物馆、杭州中国扇业博物馆、杭州中国伞业博物馆）",
@@ -5017,7 +5067,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/杭州工艺美术博物馆（杭州中国刀剪剑博物馆、杭州中国扇业博物馆、杭州中国伞业博物馆）.jpg"
   },
   {
     "n": "杭州市临平博物馆",
@@ -5320,7 +5371,8 @@
       "宁波市保国寺古建筑博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宁波市天一阁博物院（宁波市保国寺古建筑博物馆）.jpg"
   },
   {
     "n": "宁波中国港口博物馆",
@@ -5482,7 +5534,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/浙江省博物馆（浙江革命历史纪念馆）.jpg"
   },
   {
     "n": "浙江自然博物院",
@@ -5516,7 +5569,8 @@
       "浙江自然博物院科普君"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/浙江自然博物院.jpg"
   },
   {
     "n": "中国茶叶博物馆",
@@ -5613,7 +5667,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国丝绸博物馆.jpg"
   },
   {
     "n": "舟山博物馆",
@@ -5644,7 +5699,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/舟山博物馆.jpg"
   },
   {
     "n": "宝鸡青铜器博物院",
@@ -5678,7 +5734,8 @@
       "宝鸡云展览"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宝鸡青铜器博物院.jpg"
   },
   {
     "n": "法门寺博物馆",
@@ -5709,7 +5766,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/法门寺博物馆.jpg"
   },
   {
     "n": "汉景帝阳陵博物院",
@@ -5741,7 +5799,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/汉景帝阳陵博物院.jpg"
   },
   {
     "n": "汉中市博物馆",
@@ -5774,7 +5833,8 @@
       "汉中市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/汉中市博物馆.jpg"
   },
   {
     "n": "乾陵博物馆",
@@ -5870,7 +5930,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/陕甘边革命根据地照金纪念馆.jpg"
   },
   {
     "n": "陕西历史博物馆",
@@ -5903,7 +5964,8 @@
       "陕西历史博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/陕西历史博物馆.jpg"
   },
   {
     "n": "陕西自然博物馆",
@@ -5970,7 +6032,8 @@
       "西安半坡博物馆志愿者团队"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/西安半坡博物馆.jpg"
   },
   {
     "n": "西安碑林博物馆",
@@ -6001,7 +6064,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/西安碑林博物馆.jpg"
   },
   {
     "n": "西安博物院",
@@ -6032,7 +6096,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/西安博物院.jpg"
   },
   {
     "n": "西安大唐西市博物馆",
@@ -6096,7 +6161,8 @@
       "咸阳博物院官微"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/咸阳博物院.jpg"
   },
   {
     "n": "延安革命纪念馆",
@@ -6259,7 +6325,8 @@
       "吉安市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/吉安市博物馆.jpg"
   },
   {
     "n": "江西省博物馆",
@@ -6290,7 +6357,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/江西省博物馆.jpg"
   },
   {
     "n": "江西省革命烈士纪念堂",
@@ -6486,7 +6554,8 @@
       "南昌八一起义纪念馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/南昌八一起义纪念馆.jpg"
   },
   {
     "n": "南昌汉代海昏侯国遗址博物馆",
@@ -6687,7 +6756,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/庐山博物馆.jpg"
   },
   {
     "n": "景德镇御窑博物院",
@@ -6787,7 +6857,8 @@
       "鄂州市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/鄂州市博物馆.jpg"
   },
   {
     "n": "恩施土家族苗族自治州博物馆",
@@ -6851,7 +6922,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/湖北省博物馆.jpg"
   },
   {
     "n": "荆州博物馆",
@@ -6885,7 +6957,8 @@
       "荆楚瑰宝趣味讲堂"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/荆州博物馆.jpg"
   },
   {
     "n": "随州市博物馆",
@@ -7171,7 +7244,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宜昌博物馆.jpg"
   },
   {
     "n": "邯郸市博物馆",
@@ -7238,7 +7312,8 @@
       "微冀河博"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/河北博物院.jpg"
   },
   {
     "n": "乐亭县李大钊纪念馆",
@@ -7368,7 +7443,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/承德避暑山庄博物院.jpg"
   },
   {
     "n": "定州博物馆",
@@ -7531,7 +7607,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/济南市博物馆.jpg"
   },
   {
     "n": "济南市章丘区博物馆",
@@ -7594,7 +7671,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/济宁市博物馆（朱复戡艺术馆）.jpg"
   },
   {
     "n": "巨野县博物馆",
@@ -7822,7 +7900,8 @@
       "齐文化博物院"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/齐文化博物院.jpg"
   },
   {
     "n": "青岛德国总督楼旧址博物馆（青岛迎宾馆）",
@@ -7952,7 +8031,8 @@
     "wxid": [
       "qdmuseum"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/青岛市博物馆.jpg"
   },
   {
     "n": "青岛一战遗址展览馆",
@@ -8082,7 +8162,8 @@
     "wxid": [
       "sdmuseum"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/山东博物馆.jpg"
   },
   {
     "n": "山东大学博物馆",
@@ -8113,7 +8194,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/山东大学博物馆.jpg"
   },
   {
     "n": "山东省滕州市博物馆",
@@ -8144,7 +8226,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/山东省滕州市博物馆.jpg"
   },
   {
     "n": "滕州市汉画像石馆",
@@ -8568,7 +8651,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/北京汽车博物馆（北京市丰台区规划展览馆）.jpg"
   },
   {
     "n": "北京天文馆",
@@ -8689,7 +8773,8 @@
     "bk": "常设展厅每日观众限流3360人，采取线上限量预约，参观前至少提前1天微信公众号预约。票务系统每天上午11:00更新，可预约三天内门票。一张证件只能预约1人，每个身份证号每日仅可预约1次。暂不接受团体预约、现场预约和电话预约。老年人及儿童也需提前完成预约。",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/北京自然博物馆.jpg"
   },
   {
     "n": "故宫博物院",
@@ -8754,7 +8839,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/国家自然博物馆.jpg"
   },
   {
     "n": "民航博物馆",
@@ -8851,7 +8937,8 @@
     "_merged": true,
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/首都博物馆（白塔寺管理处）.jpg"
   },
   {
     "n": "文化和旅游部恭王府博物馆",
@@ -8917,7 +9004,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/香山革命纪念馆.jpg"
   },
   {
     "n": "中国地质博物馆",
@@ -8952,7 +9040,8 @@
       "地球杂志"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国地质博物馆.jpg"
   },
   {
     "n": "中国电影博物馆",
@@ -9019,7 +9108,8 @@
     "wxid": [
       "zgfnetbwg"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国妇女儿童博物馆.jpg"
   },
   {
     "n": "中国国家博物馆",
@@ -9084,7 +9174,8 @@
       "中国海关博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国海关博物馆.jpg"
   },
   {
     "n": "中国航空博物馆",
@@ -9209,7 +9300,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国农业博物馆.jpg"
   },
   {
     "n": "中国人民革命军事博物馆",
@@ -9240,7 +9332,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国人民革命军事博物馆.jpg"
   },
   {
     "n": "中国人民抗日战争纪念馆",
@@ -9271,7 +9364,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国人民抗日战争纪念馆.jpg"
   },
   {
     "n": "中国铁道博物馆",
@@ -9306,7 +9400,8 @@
     "wxid": [
       "gh_7b48f0f3276d"
     ],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/中国铁道博物馆.jpg"
   },
   {
     "n": "中国现代文学馆",
@@ -9434,7 +9529,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/宋庆龄故居管理中心.jpg"
   },
   {
     "n": "民族文化宫",
@@ -9466,7 +9562,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/民族文化宫.jpg"
   },
   {
     "n": "园林博物馆",
@@ -9629,7 +9726,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/上海博物馆.jpg"
   },
   {
     "n": "上海大学博物馆",
@@ -9699,7 +9797,8 @@
       "指尖博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/上海科技馆.jpg"
   },
   {
     "n": "上海鲁迅纪念馆",
@@ -9828,7 +9927,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/上海市龙华烈士纪念馆.jpg"
   },
   {
     "n": "上海中国航海博物馆",
@@ -9962,7 +10062,8 @@
       "广西壮族自治区博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/广西壮族自治区博物馆.jpg"
   },
   {
     "n": "桂林博物馆",
@@ -10091,7 +10192,8 @@
     "lv2025": "一级",
     "wx_name": [],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/海南省博物馆.jpg"
   },
   {
     "n": "中国（海南）南海博物馆",
@@ -10296,7 +10398,8 @@
       "吉林省博物院社教小喇叭"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/吉林省博物院.jpg"
   },
   {
     "n": "吉林省自然博物馆",
@@ -10398,7 +10501,8 @@
       "四平战役纪念馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/四平战役纪念馆.jpg"
   },
   {
     "n": "伪满皇宫博物院",
@@ -10565,7 +10669,8 @@
       "二里头夏都遗址博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/二里头夏都遗址博物馆.jpg"
   },
   {
     "n": "河南博物院",
@@ -10666,7 +10771,8 @@
       "开封市博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/开封市博物馆.jpg"
   },
   {
     "n": "洛阳博物馆",
@@ -10763,7 +10869,8 @@
       "平顶山博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/平顶山博物馆.jpg"
   },
   {
     "n": "郑州博物馆",
@@ -10923,7 +11030,8 @@
       "大足石刻"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/大足石刻博物馆.jpg"
   },
   {
     "n": "聂荣臻元帅陈列馆",
@@ -11089,7 +11197,8 @@
       "重庆中国三峡博物馆"
     ],
     "wxid": [],
-    "wx_avatar": ""
+    "wx_avatar": "",
+    "logo": "logos/重庆中国三峡博物馆（重庆博物馆）.jpg"
   },
   {
     "n": "重庆自然博物馆",
