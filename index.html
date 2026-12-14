@@ -267,6 +267,7 @@
   </div>
   <div class="stats" style="max-width:860px"><span id="exStat"></span></div>
   <div class="ex-grid" id="exGrid"></div>
+  <div class="sentinel" id="exSentinel" style="display:none"><svg class="ico sm"><use href="#i-arrow-down"/></svg> 继续下拉加载更多</div>
 </div>
 
 <div id="view-activity" style="display:none">
@@ -340,11 +341,18 @@ const CLOSED_SET = new Set(["已注销","已撤销","暂停营业"]);
 /* ---------- 状态 ---------- */
 let meta = [];                 // [{prov,file,region,count,vis}]
 let firstList = [];            // 国家一级博物馆独立表
-let exhibitions = [];          // 展览（国家文物局展讯数据）
+let exhibitions = [];          // 展览精简索引（详情按 50 条分片懒加载）
 let levelStats = {};           // 省份 -> {一级:n,二级:n,三级:n,未定级:n}
 let mapData = null;            // 地图 SVG 路径
 let curTab = "museum";
 let exFilter = "全部";
+let exVisibleCount = 0;        // 展览已渲染条数
+let exFilteredList = [];       // 当前展览筛选结果
+let exLoadingMore = false;
+let exLoadingPromise = null;
+let fullExPromise = null;
+const exDetailsCache = new Map();
+const EX_BATCH = 50;
 let curRegion = "精选·一级";   // 默认展示一级精选
 let curProv = "全部";
 let curLevel = "全部";
@@ -369,7 +377,7 @@ function readURL(){
   if(LEVELS.includes(p.get("level"))) curLevel = p.get("level");
   curSearch = p.get("q") || "";
   showClosed = p.get("closed") === "1";
-  if(["全部","长期","临时"].includes(p.get("ex"))) exFilter = p.get("ex");
+  if(["全部","长期","临时","其他"].includes(p.get("ex"))) exFilter = p.get("ex");
   favOnly = p.get("fav") === "1";
   if(p.get("view") === "map") viewMode = "map";
 }
@@ -462,56 +470,97 @@ async function init(){
   readURL();
   document.getElementById("searchInput").value = curSearch;
   document.getElementById("showClosed").checked = showClosed;
-  const [metaRes, firstRes, exRes, lvRes] = await Promise.all([
+  const [metaRes, firstRes, lvRes] = await Promise.all([
     fetch("data/index.json"),
     fetch("data/first.json"),
-    fetch("data/exhibitions.json"),
     fetch("data/levelStats.json")
   ]);
   meta = await metaRes.json();
   firstList = await firstRes.json();
-  exhibitions = await exRes.json();
   levelStats = await lvRes.json();
   fileCache.set("first.json", firstList);
-  setTab(curTab);
+  await setTab(curTab);        // 博物馆首屏不再等待展览数据
   renderRegionChips();
   renderProvChips();
   renderLevelChips();
   if(viewMode==="map") setView("map");
   loadPage();
-  preloadInBackground();       // 后台逐个加载其余省份数据
+  schedulePreload();
 }
 
-/* 后台预热：首屏渲染完成后，逐个拉取省份数据包进缓存 */
-let preloading = false, preloaded = 0;
+/* 后台预热：首屏完成后，空闲时只预热当前筛选范围内的省份 */
+let preloading = false, preloaded = 0, preloadScheduled = false;
+function schedulePreload(){
+  if(curRegion==="精选·一级" || favOnly) return;
+  if(preloadScheduled && preloading) return;
+  preloadScheduled = true;
+  const run = () => preloadInBackground();
+  if(window.requestIdleCallback) requestIdleCallback(run,{timeout:12000});
+  else setTimeout(run,3000);
+}
 async function preloadInBackground(){
   if(preloading) return;
   preloading = true;
   const bar = document.getElementById("preloadBar");
-  for(const p of meta){
+  const provs = scopedProvs();
+  preloaded = 0;
+  for(const p of provs){
     if(fileCache.has(p.file)){ preloaded++; continue; }
     try{
       const res = await fetch("data/"+encodeURIComponent(p.file));
       fileCache.set(p.file, await res.json());
     }catch(e){ /* 失败的文件在用到时再重试 */ }
     preloaded++;
-    bar.innerHTML = `后台资源加载中 <b>${preloaded}/${meta.length}</b>`;
+    bar.innerHTML = `后台资源加载中 <b>${preloaded}/${provs.length}</b>`;
   }
-  const totalAll = meta.reduce((s,p)=>s+(p.count||0),0);
-  bar.innerHTML = `全部 ${totalAll.toLocaleString()} 家数据已就绪 ✓`;
+  const total = provs.reduce((s,p)=>s+(p.count||0),0);
+  bar.innerHTML = `当前范围 ${total.toLocaleString()} 家数据已就绪 ✓`;
   preloading = false;
 }
 
 /* ---------- 三个菜单切换 ---------- */
-function setTab(tab){
+async function setTab(tab){
   curTab = tab;
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
   ["museum","exhibition","activity"].forEach(t=>
     document.getElementById("view-"+t).style.display = (t===tab?"block":"none"));
   const input = document.getElementById("searchInput");
   input.placeholder = tab==="museum" ? "搜索博物馆名称 / 城市 / 地址…" : (tab==="exhibition" ? "搜索展览名称 / 博物馆…" : "搜索…");
-  if(tab==="exhibition") renderExhibitions();
+  if(tab==="exhibition"){
+    document.getElementById("exStat").textContent = "展览数据加载中…";
+    await ensureExhibitions();
+    renderExhibitions();
+  }
   syncURL();
+}
+
+/* 展览索引按需加载；详情按 50 条一个分片加载 */
+function ensureExhibitions(){
+  if(exhibitions.length) return Promise.resolve(exhibitions);
+  if(exLoadingPromise) return exLoadingPromise;
+  exLoadingPromise = fetch("data/ex_index.json")
+    .then(r=>r.json())
+    .then(arr=>{ exhibitions=arr; return arr; })
+    .catch(async ()=>{ const r=await fetch("data/exhibitions.json"); exhibitions=await r.json(); return exhibitions; })
+    .finally(()=>{ exLoadingPromise=null; });
+  return exLoadingPromise;
+}
+function getFullExhibitions(){
+  if(fullExPromise) return fullExPromise;
+  fullExPromise = fetch("data/exhibitions.json").then(r=>r.json());
+  return fullExPromise;
+}
+async function getExDetail(i){
+  const part = Math.floor(i / EX_BATCH);
+  if(!exDetailsCache.has(part)){
+    const p = String(part).padStart(4,"0");
+    exDetailsCache.set(part, fetch(`data/ex_details/part_${p}.json`)
+      .then(r=>r.json())
+      .catch(async ()=>await getFullExhibitions()));
+  }
+  const arr = await exDetailsCache.get(part);
+  if(Array.isArray(arr)) return arr[i % EX_BATCH] || exhibitions[i];
+  return exhibitions[i];
 }
 
 /* ---------- 展览页 ---------- */
@@ -519,30 +568,35 @@ const EX_GRADS = [
  "linear-gradient(135deg,#7a3a5a,#c98aa0)","linear-gradient(135deg,#2a5a6a,#5aa0b0)",
  "linear-gradient(135deg,#6a4a2a,#b08a4a)","linear-gradient(135deg,#3a6a4a,#6aaa8a)"];
 function exGrad(s){ let h=0; for(const ch of s) h=(h*31+ch.codePointAt(0))>>>0; return EX_GRADS[h%EX_GRADS.length]; }
+function exTypeOf(e){
+  if(e.type==="常设" || e.type==="长期") return "长期";
+  if(e.type==="临时") return "临时";
+  return "其他";
+}
 function renderExChips(){
   document.getElementById("exChips").innerHTML =
     `<span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 展览类型</span>` +
-    ["全部","长期","临时"].map(t=>{
-      const n = t==="全部" ? exhibitions.length : exhibitions.filter(e=>e.type===t).length;
+    ["全部","长期","临时","其他"].map(t=>{
+      const n = t==="全部" ? exhibitions.length : exhibitions.filter(e=>exTypeOf(e)===t).length;
       return `<div class="chip ${exFilter===t?"active":""}" onclick="setExFilter('${t}')">${t}<small>${n}</small></div>`;
     }).join("");
 }
-function setExFilter(t){ exFilter=t; renderExChips(); renderExhibitions(); syncURL(); }
+function setExFilter(t){ exFilter=t; renderExhibitions(); syncURL(); }
 function exhibitionMatches(e, q){
-  return !q || e.name.toLowerCase().includes(q) || e.museum.toLowerCase().includes(q) || e.curator.toLowerCase().includes(q);
+  return !q || String(e.name||"").toLowerCase().includes(q) ||
+    String(e.museum||"").toLowerCase().includes(q) ||
+    String(e.curator||"").toLowerCase().includes(q);
 }
-function renderExhibitions(){
-  renderExChips();
-  const q = curSearch.toLowerCase();
-  const list = exhibitions.filter(e=>(exFilter==="全部"||e.type===exFilter) && exhibitionMatches(e,q));
-  document.getElementById("exStat").textContent = `共 ${list.length} 个展览${curSearch?"（搜索结果）":""}`;
-  document.getElementById("exGrid").innerHTML = list.length ? list.map((e,i)=>`
-    <div class="ex-card" onclick="openExModal(${exhibitions.indexOf(e)})">
+function exCardHTML(e){
+  const t = exTypeOf(e);
+  const isLong = t==="长期";
+  return `
+    <div class="ex-card" onclick="openExModal(${e.i})">
       <div class="ex-logo">
         <div class="grad ex-logo-fallback" style="background:${exGrad(e.name)}"></div>
-        <div class="emoji ex-logo-fallback">${e.type==="长期"?"🖼️":"🎨"}</div>
+        <div class="emoji ex-logo-fallback">${isLong?"🖼️":"🎨"}</div>
         ${e.poster?`<img class="poster" src="${esc(e.poster)}" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelectorAll('.ex-logo-fallback').forEach(x=>x.style.display='flex')">`:""}
-        <div class="ex-badge ${e.type==="长期"?"long":"temp"}"><svg class="ico sm"><use href="#${e.type==="长期"?"i-check":"i-clock"}"/></svg>${e.type}</div>
+        <div class="ex-badge ${isLong?"long":"temp"}"><svg class="ico sm"><use href="#${isLong?"i-check":"i-clock"}"/></svg>${esc(e.type||t)}</div>
       </div>
       <div class="ex-body">
         <h3>${esc(e.name)}</h3>
@@ -550,16 +604,54 @@ function renderExhibitions(){
         <div class="ex-line"><svg class="ico sm"><use href="#i-building"/></svg>${esc(e.museum)}</div>
         <div class="ex-hint">查看详情 →</div>
       </div>
-    </div>`).join("") : `<div class="empty"><div class="icon">🔍</div>没有找到匹配的展览</div>`;
+    </div>`;
 }
-function openExModal(i){
-  const e = exhibitions[i]; if(!e) return;
+function appendExCards(seq=exSeq){
+  if(exLoadingMore || seq!==exSeq) return;
+  if(exVisibleCount >= exFilteredList.length) return;
+  exLoadingMore = true;
+  const next = Math.min(exFilteredList.length, exVisibleCount + EX_BATCH);
+  const html = exFilteredList.slice(exVisibleCount, next).map(exCardHTML).join("");
+  document.getElementById("exGrid").insertAdjacentHTML("beforeend", html);
+  exVisibleCount = next;
+  const sentinel = document.getElementById("exSentinel");
+  sentinel.innerHTML = exVisibleCount >= exFilteredList.length
+    ? `<svg class="ico sm"><use href="#i-check"/></svg> 已全部加载（共 ${exVisibleCount.toLocaleString()} 个展览）`
+    : `<svg class="ico sm"><use href="#i-arrow-down"/></svg> 继续下拉加载更多（每次 ${EX_BATCH} 个，已显示 ${exVisibleCount}/${exFilteredList.length}）`;
+  exLoadingMore = false;
+  if(exVisibleCount < exFilteredList.length){
+    setTimeout(()=>{
+      const s = document.getElementById("exSentinel");
+      if(s.getBoundingClientRect().top < window.innerHeight + 200) appendExCards(seq);
+    },60);
+  }
+}
+let exSeq = 0;
+function renderExhibitions(){
+  renderExChips();
+  const q = curSearch.toLowerCase();
+  exFilteredList = exhibitions.filter(e=>
+    (exFilter==="全部" || exTypeOf(e)===exFilter) && exhibitionMatches(e,q));
+  exVisibleCount = 0;
+  exSeq++;
+  document.getElementById("exStat").textContent = `共 ${exFilteredList.length.toLocaleString()} 个展览${curSearch?"（搜索结果）":""} · 先显示 ${Math.min(EX_BATCH,exFilteredList.length)} 个`;
+  const grid = document.getElementById("exGrid");
+  grid.innerHTML = exFilteredList.length ? "" : `<div class="empty"><div class="icon">🔍</div>没有找到匹配的展览</div>`;
+  const sentinel = document.getElementById("exSentinel");
+  sentinel.style.display = exFilteredList.length ? "block" : "none";
+  if(exFilteredList.length) appendExCards(exSeq);
+}
+async function openExModal(i){
+  const eLite = exhibitions[i]; if(!eLite) return;
+  const e = await getExDetail(i);
+  if(!e) return;
+  const t = exTypeOf(e);
   document.getElementById("exGrad").style.background = exGrad(e.name);
   document.getElementById("exEmoji").textContent = e.type==="长期"?"🖼️":"🎨";
   document.getElementById("exName").textContent = e.name;
-  document.getElementById("exSub").textContent = `${e.museum} · ${e.type}展览`;
+  document.getElementById("exSub").textContent = `${e.museum} · ${t}展览`;
   document.getElementById("exTags").innerHTML =
-    `<span class="tag ${e.type==="长期"?"free":""}"><svg class="ico sm"><use href="#${e.type==="长期"?"i-check":"i-clock"}"/></svg>${e.type}展览</span>` +
+    `<span class="tag ${t==="长期"?"free":""}"><svg class="ico sm"><use href="#${t==="长期"?"i-check":"i-clock"}"/></svg>${esc(e.type||t)}展览</span>` +
     (e.fee==="免费"?`<span class="tag free"><svg class="ico sm"><use href="#i-ticket"/></svg>免费</span>`:`<span class="tag warn"><svg class="ico sm"><use href="#i-ticket"/></svg>${esc(e.fee)}</span>`);
   document.getElementById("exDates").innerHTML = [
     ["i-calendar","开始日期",e.start],["i-calendar","结束日期",e.end]
@@ -635,10 +727,10 @@ function renderLevelChips(){
       return `<div class="chip ${curLevel===lv?"active":""}" onclick="setLevel('${lv}')">${lv}<small>${n.toLocaleString()}</small></div>`;
     }).join("");
 }
-function setRegion(r){ curRegion=r; curProv="全部"; if(r==="精选·一级") curLevel="全部"; page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); }
-function setProv(p){ curProv=p; page=1; renderProvChips(); renderLevelChips(); syncURL(); loadPage(); }
-function setLevel(lv){ curLevel=lv; page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); }
-function toggleFavOnly(){ favOnly=!favOnly; page=1; renderRegionChips(); renderLevelChips(); syncURL(); loadPage(); }
+function setRegion(r){ curRegion=r; curProv="全部"; if(r==="精选·一级") curLevel="全部"; page=1; preloadScheduled=false; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
+function setProv(p){ curProv=p; page=1; preloadScheduled=false; renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
+function setLevel(lv){ curLevel=lv; page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
+function toggleFavOnly(){ favOnly=!favOnly; page=1; renderRegionChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
 
 /* ---------- 地图 / 列表视图切换 ---------- */
 async function setView(v){
@@ -682,9 +774,9 @@ async function renderMap(){
     : "";
 }
 function mapClick(prov){
-  curRegion="全部"; curProv=prov; page=1;
+  curRegion="全部"; curProv=prov; page=1; preloadScheduled=false;
   renderRegionChips(); renderProvChips(); renderLevelChips();
-  setView("list"); loadPage();
+  setView("list"); loadPage(); schedulePreload();
   window.scrollTo({top:0});
 }
 
@@ -825,7 +917,27 @@ const io = new IntersectionObserver(entries=>{
 io.observe(document.getElementById("sentinel"));
 document.getElementById("sentinel").addEventListener("click",()=>loadMore());
 
+/* 展览下拉加载 */
+const exIo = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && curTab==="exhibition" && !exLoadingMore) appendExCards(exSeq);
+}, {rootMargin:"300px"});
+exIo.observe(document.getElementById("exSentinel"));
+document.getElementById("exSentinel").addEventListener("click",()=>appendExCards(exSeq));
+
 /* ---------- 详情弹窗 ---------- */
+function renderMuseumExhibitions(m){
+  const exSec = document.getElementById("mExSec");
+  const base = m.n.replace(/（.*?）/g,"");
+  const exs = exhibitions.map((e,i)=>({e,i})).filter(({e})=>
+    e.museum===m.n || String(e.museum||"").includes(base));
+  exSec.style.display = exs.length ? "block" : "none";
+  document.getElementById("mExList").innerHTML = exs.map(({e,i})=>`
+    <div class="ex-line" style="cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line)" onclick="closeModal();setTab('exhibition');openExModal(${i})">
+      <svg class="ico sm"><use href="#i-layers"/></svg>
+      <span style="color:var(--text);flex:1">${esc(e.name)}</span>
+      <span style="color:var(--gold2)">${esc(e.start)} — ${esc(e.end)} ›</span>
+    </div>`).join("");
+}
 function openModal(i){
   const m = lastPageList[i]; if(!m) return;
   curModalM = m; updateFavBtn();
@@ -865,17 +977,14 @@ function openModal(i){
   if(m.bk) info.push(["i-calendar","预约信息", m.bk, true]);
   document.getElementById("mInfo").innerHTML = info.map(([icon,k,v,full])=>
     `<div class="info-item ${full?"full":""}"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
-  // 馆内展览（按馆名关联）
-  const base = m.n.replace(/（.*?）/g,"");
-  const exs = exhibitions.filter(e=>e.museum===m.n || e.museum.includes(base));
+  // 馆内展览（索引未加载时后台补齐，避免阻塞博物馆详情）
   const exSec = document.getElementById("mExSec");
-  exSec.style.display = exs.length ? "block" : "none";
-  document.getElementById("mExList").innerHTML = exs.map(e=>`
-    <div class="ex-line" style="cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line)" onclick="closeModal();setTab('exhibition');openExModal(${exhibitions.indexOf(e)})">
-      <svg class="ico sm"><use href="#i-layers"/></svg>
-      <span style="color:var(--text);flex:1">${esc(e.name)}</span>
-      <span style="color:var(--gold2)">${esc(e.start)} — ${esc(e.end)} ›</span>
-    </div>`).join("");
+  exSec.style.display = "none";
+  if(exhibitions.length){
+    renderMuseumExhibitions(m);
+  }else{
+    ensureExhibitions().then(()=>{ if(curModalM===m) renderMuseumExhibitions(m); });
+  }
   const btn = document.getElementById("mBtn");
   if(m.web && /^https?:\/\//.test(m.web)){
     btn.disabled=false; btn.innerHTML='<svg class="ico sm"><use href="#i-globe"/></svg> 访问官网 / 预约渠道';
@@ -900,7 +1009,7 @@ document.getElementById("searchInput").addEventListener("input",e=>{
   clearTimeout(searchTimer);
   searchTimer = setTimeout(()=>{
     curSearch = e.target.value.trim();
-    if(curTab==="exhibition"){ renderExhibitions(); syncURL(); return; }
+    if(curTab==="exhibition"){ ensureExhibitions().then(()=>{ renderExhibitions(); syncURL(); }); return; }
     page = 1; syncURL(); loadPage();
   }, 350);
 });
