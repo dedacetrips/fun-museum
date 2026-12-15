@@ -96,6 +96,35 @@
   .chip small{opacity:.75;margin-left:2px}
   .show-closed{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;margin-left:6px}
   .show-closed input{accent-color:var(--gold);cursor:pointer}
+
+  /* 博物馆筛选：快捷 chip + 分组面板 */
+  .filter-quick{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(31,35,48,.9),rgba(24,27,36,.9))}
+  .quick-rail{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .quick-rail::-webkit-scrollbar{display:none}
+  .quick-chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12.5px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s;user-select:none;flex-shrink:0}
+  .quick-chip:hover{color:var(--text);border-color:var(--gold)}
+  .quick-chip.active{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;border-color:transparent;font-weight:600}
+  .quick-chip .qmark{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+  .quick-chip.active .qmark{background:#14120c}
+  .filter-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .filter-toggle,.filter-reset{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.2s}
+  .filter-toggle:hover,.filter-reset:hover{border-color:var(--gold);color:var(--gold2)}
+  .filter-toggle .badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(201,162,94,.18);color:var(--gold2);font-size:11px;display:none;align-items:center;justify-content:center;font-weight:700}
+  .filter-toggle .badge.show{display:inline-flex}
+  .filter-panel{margin-top:10px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(24,27,36,.78);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+  .filter-panel.collapsed{display:none}
+  .filter-group{min-width:0}
+  .filter-group-title{font-size:12px;color:var(--gold2);letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .filter-group .filter-row{margin-bottom:0}
+  .filter-panel .filter-row .label{display:none}
+  .filter-other{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:900px){.filter-panel{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .filter-quick{padding:9px 10px;gap:8px}
+    .filter-panel:not(.open){display:none}
+    .filter-panel{padding:14px;gap:14px}
+    .filter-reset{display:none}
+  }
   .notice{max-width:1280px;margin:0 auto;padding:8px 24px 0;font-size:12.5px;color:var(--gold2);display:none}
 
   /* 视图切换 */
@@ -322,13 +351,34 @@
 </div>
 
 <div id="view-museum">
-<div class="filters">
-  <div class="filter-row" id="regionChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 按地区</span></div>
-  <div class="filter-row" id="provChips"><span class="label"><svg class="ico sm"><use href="#i-pin"/></svg> 按省份</span></div>
-  <div class="filter-row" id="levelChips"><span class="label"><svg class="ico sm"><use href="#i-medal"/></svg> 按等级</span></div>
-  <div class="filter-row">
-    <label class="show-closed"><input type="checkbox" id="showClosed"> 显示已注销 / 暂停营业的场馆</label>
-    <span class="preload-bar" id="preloadBar"></span>
+<div class="filters" id="museumFilters">
+  <div class="filter-quick">
+    <div class="quick-rail" id="quickFilters"></div>
+    <div class="filter-actions">
+      <button class="filter-toggle" onclick="toggleFilterPanel()"><svg class="ico sm"><use href="#i-filter"/></svg> 筛选 <span class="badge" id="filterBadge"></span></button>
+      <button class="filter-reset" onclick="resetFilters()">重置</button>
+    </div>
+  </div>
+  <div class="filter-panel" id="filterPanel">
+    <div class="filter-group">
+      <div class="filter-group-title"><svg class="ico sm"><use href="#i-filter"/></svg> 按地区</div>
+      <div class="filter-row" id="regionChips"></div>
+    </div>
+    <div class="filter-group" id="provGroup">
+      <div class="filter-group-title"><svg class="ico sm"><use href="#i-pin"/></svg> 按省份</div>
+      <div class="filter-row" id="provChips"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title"><svg class="ico sm"><use href="#i-medal"/></svg> 按等级</div>
+      <div class="filter-row" id="levelChips"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title"><svg class="ico sm"><use href="#i-info"/></svg> 其他条件</div>
+      <div class="filter-other">
+        <label class="show-closed"><input type="checkbox" id="showClosed"> 显示已注销 / 暂停营业的场馆</label>
+        <span class="preload-bar" id="preloadBar"></span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -457,6 +507,7 @@ let curSearch = "";
 let showClosed = false;
 let favOnly = false;
 let viewMode = "list";         // list | map
+let filterPanelOpen = true;
 let page = 1;
 let lastPageList = [];
 let curModalM = null;
@@ -501,7 +552,7 @@ function toggleFav(m){
   if(!m) return;
   const k = favKey(m);
   if(favSet.has(k)) favSet.delete(k); else favSet.add(k);
-  saveFavs(); renderRegionChips(); renderLevelChips();
+  saveFavs(); renderRegionChips(); renderLevelChips(); renderQuickFilters();
   if(favOnly) loadPage();
 }
 function toggleFavCard(e,i){
@@ -565,6 +616,8 @@ function esc(s){
 /* ---------- 初始化 ---------- */
 async function init(){
   readURL();
+  filterPanelOpen = window.innerWidth > 640;
+  syncFilterPanel();
   document.getElementById("searchInput").value = curSearch;
   document.getElementById("showClosed").checked = showClosed;
   const [metaRes, firstRes, lvRes] = await Promise.all([
@@ -579,6 +632,7 @@ async function init(){
   renderRegionChips();
   renderProvChips();
   renderLevelChips();
+  renderQuickFilters();
   await setTab(curTab);        // 默认首页只加载推荐数据
   if(viewMode==="map") setView("map");
   schedulePreload();
@@ -884,10 +938,57 @@ function renderLevelChips(){
       return `<div class="chip ${curLevel===lv?"active":""}" onclick="setLevel('${lv}')">${lv}<small>${n.toLocaleString()}</small></div>`;
     }).join("");
 }
-function setRegion(r){ curRegion=r; curProv="全部"; if(r==="精选·一级") curLevel="全部"; page=1; preloadScheduled=false; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
-function setProv(p){ curProv=p; page=1; preloadScheduled=false; renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
-function setLevel(lv){ curLevel=lv; page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
-function toggleFavOnly(){ favOnly=!favOnly; page=1; renderRegionChips(); renderLevelChips(); syncURL(); loadPage(); schedulePreload(); }
+/* 筛选面板：桌面默认展开，移动端默认收起；快捷条保留高频条件与已选项 */
+function activeFilterCount(){
+  let n = 0;
+  if(curRegion!=="精选·一级") n++;
+  if(curProv!=="全部") n++;
+  if(curLevel!=="全部" && curRegion!=="精选·一级") n++;
+  if(favOnly) n++;
+  if(showClosed) n++;
+  return n;
+}
+function syncFilterPanel(){
+  const el = document.getElementById("filterPanel");
+  el.classList.toggle("open", filterPanelOpen);
+  el.classList.toggle("collapsed", !filterPanelOpen);
+}
+function toggleFilterPanel(){ filterPanelOpen = !filterPanelOpen; syncFilterPanel(); }
+function resetFilters(){
+  curRegion="精选·一级"; curProv="全部"; curLevel="全部"; favOnly=false; showClosed=false;
+  document.getElementById("showClosed").checked = false;
+  page=1; preloadScheduled=false;
+  renderRegionChips(); renderProvChips(); renderLevelChips(); renderQuickFilters();
+  syncURL(); loadPage(); schedulePreload();
+}
+function renderQuickFilters(){
+  const quick = [
+    ["精选·一级", curRegion==="精选·一级" && !favOnly, "setRegion('精选·一级')"],
+    ["全部", curRegion==="全部" && !favOnly, "setRegion('全部')"],
+    ["华北", curRegion==="华北" && !favOnly, "setRegion('华北')"],
+    ["华东", curRegion==="华东" && !favOnly, "setRegion('华东')"]
+  ];
+  let html = quick.map(([label,active,fn])=>
+    `<div class="quick-chip ${active?"active":""}" onclick="${fn}">${label}</div>`).join("");
+  if(curProv!=="全部") html += `<div class="quick-chip active" onclick="setProv('全部')" title="清除省份筛选"><span class="qmark"></span>${esc(curProv)} ×</div>`;
+  if(curLevel!=="全部" && curRegion!=="精选·一级") html += `<div class="quick-chip active" onclick="setLevel('全部')" title="清除等级筛选"><span class="qmark"></span>${esc(curLevel)} ×</div>`;
+  if(favOnly) html += `<div class="quick-chip active" onclick="toggleFavOnly()" title="取消只看收藏"><span class="qmark"></span>我的收藏 ×</div>`;
+  if(showClosed) html += `<div class="quick-chip active" onclick="toggleShowClosed()" title="隐藏暂停馆"><span class="qmark"></span>含暂停馆 ×</div>`;
+  document.getElementById("quickFilters").innerHTML = html;
+  const n = activeFilterCount();
+  const badge = document.getElementById("filterBadge");
+  badge.textContent = n ? n : "";
+  badge.classList.toggle("show", n>0);
+}
+function toggleShowClosed(){
+  showClosed = !showClosed;
+  document.getElementById("showClosed").checked = showClosed;
+  page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload();
+}
+function setRegion(r){ curRegion=r; curProv="全部"; if(r==="精选·一级") curLevel="全部"; page=1; preloadScheduled=false; renderRegionChips(); renderProvChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload(); }
+function setProv(p){ curProv=p; page=1; preloadScheduled=false; renderProvChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload(); }
+function setLevel(lv){ curLevel=lv; page=1; renderRegionChips(); renderProvChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload(); }
+function toggleFavOnly(){ favOnly=!favOnly; page=1; renderRegionChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload(); }
 
 /* ---------- 地图 / 列表视图切换 ---------- */
 async function setView(v){
@@ -1173,7 +1274,7 @@ document.getElementById("searchInput").addEventListener("input",e=>{
 });
 document.getElementById("showClosed").addEventListener("change",e=>{
   showClosed = e.target.checked;
-  page = 1; renderRegionChips(); renderProvChips(); renderLevelChips(); syncURL(); loadPage();
+  page = 1; renderRegionChips(); renderProvChips(); renderLevelChips(); renderQuickFilters(); syncURL(); loadPage(); schedulePreload();
 });
 
 init();
