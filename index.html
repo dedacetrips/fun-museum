@@ -19,6 +19,56 @@
   .ico.sm{width:13px;height:13px}
   .ico.lg{width:18px;height:18px}
 
+  /* ===== 首页 ===== */
+  #view-home{padding-bottom:20px}
+  .hero{max-width:1280px;margin:0 auto;padding:0 24px}
+  .hero-inner{position:relative;margin-top:18px;padding:62px 60px;border-radius:22px;overflow:hidden;border:1px solid #4a4230;background:radial-gradient(circle at 82% 18%,rgba(201,162,94,.28),transparent 34%),linear-gradient(135deg,#171a22 0%,#1d202b 52%,#2a2319 100%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .hero-inner::before{content:"";position:absolute;right:-90px;bottom:-150px;width:420px;height:420px;border:1px solid rgba(201,162,94,.18);border-radius:50%}
+  .hero-inner::after{content:"";position:absolute;right:20px;bottom:-70px;width:260px;height:260px;border:1px solid rgba(201,162,94,.14);border-radius:50%}
+  .hero-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(201,162,94,.5);color:var(--gold2);font-size:12px;letter-spacing:2px;background:rgba(201,162,94,.08)}
+  .hero h2{position:relative;z-index:1;font-size:clamp(32px,5vw,52px);line-height:1.18;letter-spacing:4px;margin-top:22px;font-weight:700}
+  .hero h2 em{font-style:normal;color:var(--gold2)}
+  .hero-lead{position:relative;z-index:1;max-width:660px;margin-top:18px;color:#c7cbd4;font-size:15px;line-height:1.9}
+  .hero-stats{position:relative;z-index:1;display:flex;gap:38px;flex-wrap:wrap;margin-top:30px}
+  .hero-stat b{display:block;font-size:28px;color:var(--gold2);letter-spacing:1px}
+  .hero-stat span{font-size:12px;color:var(--muted);letter-spacing:2px}
+  .hero-actions{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-btn{padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(15,17,23,.55);color:var(--text);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s}
+  .hero-btn.primary{background:linear-gradient(135deg,var(--gold),#a5814a);color:#14120c;border-color:transparent;font-weight:600}
+  .hero-btn:hover{transform:translateY(-2px);border-color:var(--gold);filter:brightness(1.08)}
+  .home-sec{max-width:1280px;margin:42px auto 0;padding:0 24px}
+  .home-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+  .home-sec-head h3{font-size:24px;letter-spacing:3px;font-weight:600}
+  .home-sec-head h3 span{display:block;font-size:11px;color:var(--muted);letter-spacing:4px;margin-top:7px;font-weight:400}
+  .home-sec-head .home-more{color:var(--gold2);font-size:13px;cursor:pointer;white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:3px}
+  .home-sec-head .home-more:hover{border-color:var(--gold2)}
+  .home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .home-ex-card,.home-m-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+  .home-ex-card:hover,.home-m-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .home-ex-poster{height:210px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a2f3d,#3b3341)}
+  .home-ex-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .home-ex-card:hover .home-ex-poster img{transform:scale(1.04)}
+  .home-ex-badge{position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.68);color:#fff;font-size:11px;backdrop-filter:blur(4px)}
+  .home-ex-badge.long{background:rgba(46,110,72,.9)}
+  .home-ex-badge.temp{background:rgba(160,90,40,.9)}
+  .home-ex-body{padding:16px 17px 18px}
+  .home-ex-body h4{font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}
+  .home-ex-meta{margin-top:12px;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+  .home-ex-meta div{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .home-ex-date{color:var(--gold2);font-size:12px;margin-top:10px}
+  .home-m-card{display:flex;gap:14px;padding:18px;align-items:center}
+  .home-m-logo{width:78px;height:78px;border-radius:14px;position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:37px}
+  .home-m-logo .grad{position:absolute;inset:0}
+  .home-m-logo .emoji{position:relative;z-index:1}
+  .home-m-logo .logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;z-index:2}
+  .home-m-logo .lv-badge{position:absolute;left:0;bottom:0;z-index:3;font-size:10px;padding:3px 7px;border-radius:0 8px 0 0;background:rgba(0,0,0,.66);color:var(--gold2);font-weight:600}
+  .home-m-body{min-width:0;flex:1}
+  .home-m-body h4{font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:46px}
+  .home-m-body .card-line{margin-top:8px}
+  .home-m-body .card-tags{margin-top:10px}
+  @media (max-width:980px){.home-grid{grid-template-columns:repeat(2,1fr)}.hero-inner{padding:48px 36px}}
+  @media (max-width:640px){.home-grid{grid-template-columns:1fr}.hero-inner{padding:36px 22px;border-radius:16px}.hero h2{letter-spacing:2px}.home-sec-head{align-items:flex-start;flex-direction:column}}
+
   header{position:sticky;top:0;z-index:50;background:rgba(15,17,23,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .head-inner{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
@@ -178,6 +228,7 @@
 
 <!-- ===== 统一图标库：线性风格，stroke=currentColor，随文字色变化 ===== -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
@@ -221,10 +272,46 @@
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="museum" onclick="setTab('museum')"><svg class="ico sm"><use href="#i-building"/></svg>博物馆</button>
+  <button class="tab active" data-tab="home" onclick="setTab('home')"><svg class="ico sm"><use href="#i-home"/></svg>首页</button>
+  <button class="tab" data-tab="museum" onclick="setTab('museum')"><svg class="ico sm"><use href="#i-building"/></svg>博物馆</button>
   <button class="tab" data-tab="exhibition" onclick="setTab('exhibition')"><svg class="ico sm"><use href="#i-layers"/></svg>展览</button>
   <button class="tab" data-tab="activity" onclick="setTab('activity')"><svg class="ico sm"><use href="#i-calendar"/></svg>活动</button>
 </nav>
+
+<div id="view-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag"><svg class="ico sm"><use href="#i-gem"/></svg> 中国博物馆导航</span>
+      <h2>在一座馆里，<br>读懂一片<em>山河与时光</em></h2>
+      <p class="hero-lead">从新展开幕的现场出发，遇见正在讲述故事的博物馆。这里收录全国博物馆名录与展览线索，按地区、等级、时间慢慢看。</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="homeMuseumCount">—</b><span>收录博物馆</span></div>
+        <div class="hero-stat"><b id="homeExCount">—</b><span>展览线索</span></div>
+        <div class="hero-stat"><b>34</b><span>省级行政区</span></div>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-btn primary" onclick="setTab('museum')"><svg class="ico sm"><use href="#i-building"/></svg> 浏览博物馆</button>
+        <button class="hero-btn" onclick="setTab('exhibition')"><svg class="ico sm"><use href="#i-layers"/></svg> 查看全部展览</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-sec">
+    <div class="home-sec-head">
+      <h3>近期新展<span>RECENT EXHIBITIONS · 06</span></h3>
+      <span class="home-more" onclick="setTab('exhibition')">查看全部展览 →</span>
+    </div>
+    <div class="home-grid" id="homeExGrid"></div>
+  </section>
+
+  <section class="home-sec">
+    <div class="home-sec-head">
+      <h3>展览所在馆<span>FEATURED MUSEUMS · 06</span></h3>
+      <span class="home-more" onclick="setTab('museum')">浏览全部博物馆 →</span>
+    </div>
+    <div class="home-grid" id="homeMGrid"></div>
+  </section>
+</div>
 
 <div id="view-museum">
 <div class="filters">
@@ -344,13 +431,15 @@ let firstList = [];            // 国家一级博物馆独立表
 let exhibitions = [];          // 展览精简索引（详情按 50 条分片懒加载）
 let levelStats = {};           // 省份 -> {一级:n,二级:n,三级:n,未定级:n}
 let mapData = null;            // 地图 SVG 路径
-let curTab = "museum";
+let curTab = "home";
 let exFilter = "全部";
 let exVisibleCount = 0;        // 展览已渲染条数
 let exFilteredList = [];       // 当前展览筛选结果
 let exLoadingMore = false;
 let exLoadingPromise = null;
 let fullExPromise = null;
+let homeData = null;
+let homeLoadingPromise = null;
 const exDetailsCache = new Map();
 const EX_BATCH = 50;
 let curRegion = "精选·一级";   // 默认展示一级精选
@@ -368,7 +457,7 @@ let favSet = new Set();
 try{ favSet = new Set(JSON.parse(localStorage.getItem("funmuseum_favs")||"[]")); }catch(e){}
 
 /* ---------- URL 持久化（筛选条件可直接分享） ---------- */
-const TABS = ["museum","exhibition","activity"];
+const TABS = ["home","museum","exhibition","activity"];
 function readURL(){
   const p = new URLSearchParams(location.search);
   if(TABS.includes(p.get("tab"))) curTab = p.get("tab");
@@ -383,7 +472,7 @@ function readURL(){
 }
 function syncURL(){
   const p = new URLSearchParams();
-  if(curTab!=="museum") p.set("tab",curTab);
+  if(curTab!=="home") p.set("tab",curTab);
   if(curRegion!=="精选·一级") p.set("region",curRegion);
   if(curProv!=="全部") p.set("prov",curProv);
   if(curLevel!=="全部") p.set("level",curLevel);
@@ -479,12 +568,11 @@ async function init(){
   firstList = await firstRes.json();
   levelStats = await lvRes.json();
   fileCache.set("first.json", firstList);
-  await setTab(curTab);        // 博物馆首屏不再等待展览数据
   renderRegionChips();
   renderProvChips();
   renderLevelChips();
+  await setTab(curTab);        // 默认首页只加载推荐数据
   if(viewMode==="map") setView("map");
-  loadPage();
   schedulePreload();
 }
 
@@ -518,14 +606,75 @@ async function preloadInBackground(){
   preloading = false;
 }
 
-/* ---------- 三个菜单切换 ---------- */
+/* ---------- 首页推荐 ---------- */
+function ensureHome(){
+  if(homeData) return Promise.resolve(homeData);
+  if(homeLoadingPromise) return homeLoadingPromise;
+  homeLoadingPromise = fetch("data/home.json").then(r=>r.json()).then(d=>{
+    homeData = d; return d;
+  }).finally(()=>{ homeLoadingPromise=null; });
+  return homeLoadingPromise;
+}
+function homeExCardHTML(e){
+  const t = exTypeOf(e);
+  return `
+    <div class="home-ex-card" onclick="openHomeEx(${e.i})">
+      <div class="home-ex-poster">
+        ${e.poster?`<img src="${esc(e.poster)}" alt="" loading="lazy">`:""}
+        <span class="home-ex-badge ${t==="长期"?"long":"temp"}">${esc(e.type||t)}</span>
+      </div>
+      <div class="home-ex-body">
+        <h4>${esc(e.name)}</h4>
+        <div class="home-ex-date"><svg class="ico sm"><use href="#i-calendar"/></svg> ${esc(e.start)} — ${esc(e.end)}</div>
+        <div class="home-ex-meta">
+          <div><svg class="ico sm"><use href="#i-building"/></svg>${esc(e.museum)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+function homeMuseumCardHTML(m,i){
+  return `
+    <div class="home-m-card" onclick="openModal(${i})">
+      <div class="home-m-logo">
+        <div class="grad" style="background:${gradOf(m.n)}"></div>
+        <div class="emoji">${emojiOf(m)}</div>
+        ${m.logo?`<img class="logo-img" src="${esc(m.logo)}" alt="" loading="lazy" onerror="this.remove()">`:""}
+        ${["一级","二级","三级"].includes(m.lv)?`<div class="lv-badge">${m.lv}</div>`:""}
+      </div>
+      <div class="home-m-body">
+        <h4>${esc(m.n)}</h4>
+        <div class="card-line"><svg class="ico sm"><use href="#i-pin"/></svg>${esc(m.p)}${m.c?" · "+esc(m.c):""}</div>
+        <div class="card-tags">
+          ${m.fr==="免费"?`<span class="tag free"><svg class="ico sm"><use href="#i-ticket"/></svg>免费</span>`:(m.fr?`<span class="tag warn"><svg class="ico sm"><use href="#i-ticket"/></svg>${esc(m.fr)}</span>`:"")}
+          ${m.web?`<span class="tag"><svg class="ico sm"><use href="#i-globe"/></svg>有官网</span>`:""}
+        </div>
+      </div>
+    </div>`;
+}
+async function renderHome(){
+  const d = await ensureHome();
+  document.getElementById("homeMuseumCount").textContent = (d.totalMuseums||14893).toLocaleString();
+  document.getElementById("homeExCount").textContent = (d.totalExhibitions||8502).toLocaleString();
+  document.getElementById("homeExGrid").innerHTML = (d.exhibitions||[]).map(homeExCardHTML).join("");
+  lastPageList = d.museums||[];
+  document.getElementById("homeMGrid").innerHTML = (d.museums||[]).map(homeMuseumCardHTML).join("");
+}
+function openHomeEx(i){
+  setTab("exhibition").then(()=>openExModal(i));
+}
+
+/* ---------- 四个菜单切换 ---------- */
 async function setTab(tab){
   curTab = tab;
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
-  ["museum","exhibition","activity"].forEach(t=>
+  ["home","museum","exhibition","activity"].forEach(t=>
     document.getElementById("view-"+t).style.display = (t===tab?"block":"none"));
   const input = document.getElementById("searchInput");
-  input.placeholder = tab==="museum" ? "搜索博物馆名称 / 城市 / 地址…" : (tab==="exhibition" ? "搜索展览名称 / 博物馆…" : "搜索…");
+  input.placeholder = tab==="home" ? "搜索博物馆 / 展览…" :
+    (tab==="museum" ? "搜索博物馆名称 / 城市 / 地址…" :
+    (tab==="exhibition" ? "搜索展览名称 / 博物馆…" : "搜索…"));
+  if(tab==="home") await renderHome();
+  if(tab==="museum") loadPage();
   if(tab==="exhibition"){
     document.getElementById("exStat").textContent = "展览数据加载中…";
     await ensureExhibitions();
@@ -1010,6 +1159,7 @@ document.getElementById("searchInput").addEventListener("input",e=>{
   searchTimer = setTimeout(()=>{
     curSearch = e.target.value.trim();
     if(curTab==="exhibition"){ ensureExhibitions().then(()=>{ renderExhibitions(); syncURL(); }); return; }
+    if(curTab==="home"){ setTab("museum"); return; }
     page = 1; syncURL(); loadPage();
   }, 350);
 });
