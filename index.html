@@ -612,6 +612,19 @@ function fmtNum(v){
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+/* 展览日期：统一显示 2026.11.25~2027.02.25 */
+function fmtExDay(v){
+  const s = String(v==null?"":v).trim();
+  const m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  return m ? `${m[1]}.${m[2].padStart(2,"0")}.${m[3].padStart(2,"0")}` : s;
+}
+function fmtExRange(start,end){
+  const a = fmtExDay(start), b = fmtExDay(end);
+  if(a && b) return a + "~" + b;
+  if(a) return a;
+  if(b) return "至" + b;
+  return "展期待公布";
+}
 
 /* ---------- 初始化 ---------- */
 async function init(){
@@ -687,7 +700,7 @@ function homeExCardHTML(e){
       </div>
       <div class="home-ex-body">
         <h4>${esc(e.name)}</h4>
-        <div class="home-ex-date"><svg class="ico sm"><use href="#i-calendar"/></svg> ${esc(e.start)} — ${esc(e.end)}</div>
+        <div class="home-ex-date"><svg class="ico sm"><use href="#i-calendar"/></svg> ${esc(fmtExRange(e.start,e.end))}</div>
         <div class="home-ex-meta">
           <div><svg class="ico sm"><use href="#i-building"/></svg>${esc(e.museum)}</div>
         </div>
@@ -811,7 +824,7 @@ function exCardHTML(e){
       </div>
       <div class="ex-body">
         <h3>${esc(e.name)}</h3>
-        <div class="ex-line"><svg class="ico sm"><use href="#i-calendar"/></svg>${esc(e.start)} — ${esc(e.end)}</div>
+        <div class="ex-line"><svg class="ico sm"><use href="#i-calendar"/></svg>${esc(fmtExRange(e.start,e.end))}</div>
         <div class="ex-line"><svg class="ico sm"><use href="#i-building"/></svg>${esc(e.museum)}</div>
         <div class="ex-hint">查看详情 →</div>
       </div>
@@ -865,7 +878,7 @@ async function openExModal(i){
     `<span class="tag ${t==="长期"?"free":""}"><svg class="ico sm"><use href="#${t==="长期"?"i-check":"i-clock"}"/></svg>${esc(e.type||t)}展览</span>` +
     (e.fee==="免费"?`<span class="tag free"><svg class="ico sm"><use href="#i-ticket"/></svg>免费</span>`:`<span class="tag warn"><svg class="ico sm"><use href="#i-ticket"/></svg>${esc(e.fee)}</span>`);
   document.getElementById("exDates").innerHTML = [
-    ["i-calendar","开始日期",e.start],["i-calendar","结束日期",e.end]
+    ["i-calendar","开始日期",fmtExDay(e.start)||"待公布"],["i-calendar","结束日期",fmtExDay(e.end)||"待公布"]
   ].map(([icon,k,v])=>`<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
   const exMeta = [
     ["i-building","主办单位",e.organizer],["i-layers","承办单位",e.coorganizer],
@@ -1193,7 +1206,7 @@ function renderMuseumExhibitions(m){
     <div class="ex-line" style="cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line)" onclick="closeModal();setTab('exhibition');openExModal(${i})">
       <svg class="ico sm"><use href="#i-layers"/></svg>
       <span style="color:var(--text);flex:1">${esc(e.name)}</span>
-      <span style="color:var(--gold2)">${esc(e.start)} — ${esc(e.end)} ›</span>
+      <span style="color:var(--gold2)">${esc(fmtExRange(e.start,e.end))} ›</span>
     </div>`).join("");
 }
 function openModal(i){
