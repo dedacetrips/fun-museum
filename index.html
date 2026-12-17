@@ -416,11 +416,14 @@
 </div>
 
 <div id="view-activity" style="display:none">
-  <div class="placeholder">
-    <div class="big"><svg class="ico" style="width:56px;height:56px"><use href="#i-calendar"/></svg></div>
-    <h3>活动页面设计中</h3>
-    <p>后续将在这里展示讲座、研学、工作坊等博物馆活动。</p>
+  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 活动数据来源：<span>一级博物馆官网「活动预告 / 讲座 / 研学 / 报名」栏目，仅收录面向公众开放的活动</span>（首批 83 条）</div>
+  <div class="filters" style="margin-bottom:8px">
+    <div class="filter-row" id="actTypeChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 活动类型</span></div>
+    <div class="filter-row" id="actStatusChips"><span class="label"><svg class="ico sm"><use href="#i-clock"/></svg> 报名状态</span></div>
   </div>
+  <div class="stats" style="max-width:860px"><span id="actStat"></span></div>
+  <div class="ex-grid" id="actGrid"></div>
+  <div class="sentinel" id="actSentinel" style="display:none"><svg class="ico sm"><use href="#i-arrow-down"/></svg> 继续下拉加载更多</div>
 </div>
 
 <!-- 博物馆详情弹窗 -->
@@ -475,6 +478,31 @@
   </div>
 </div>
 
+<!-- 活动详情弹窗 -->
+<div class="modal-mask" id="actMask" onclick="if(event.target===this)closeActModal()">
+  <div class="modal">
+    <div class="modal-hero">
+      <button class="close-x" onclick="closeActModal()"><svg class="ico sm"><use href="#i-close"/></svg></button>
+      <div class="big" id="actHero" style="position:relative;overflow:hidden"><div class="grad" id="actGrad"></div><span id="actEmoji" style="position:relative;z-index:1"></span></div>
+      <div>
+        <h2 id="actName"></h2>
+        <div class="sub" id="actSub"></div>
+        <div class="card-tags" id="actTags" style="margin-top:9px"></div>
+      </div>
+    </div>
+    <div class="modal-content">
+      <div class="sec" id="actPosterSec" style="display:none"><h4><svg class="ico sm"><use href="#i-image"/></svg> 活动海报</h4><div class="poster-box"><img id="actPosterImg" alt="活动海报"></div></div>
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-calendar"/></svg> 活动时间与地点</h4><div class="inline-fields" id="actWhen"></div></div>
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-users"/></svg> 参与信息</h4><div class="inline-fields" id="actJoin"></div></div>
+      <div class="sec"><h4><svg class="ico sm"><use href="#i-book"/></svg> 活动简介</h4><p id="actDesc"></p></div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeActModal()">关闭</button>
+        <button class="btn primary" id="actBtn"><svg class="ico sm"><use href="#i-globe"/></svg> 查看官方页面</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>博物之境 · 收录全国博物馆名录数据（国家文物局）</footer>
 
 <script>
@@ -500,6 +528,18 @@ let homeData = null;
 let homeLoadingPromise = null;
 const exDetailsCache = new Map();
 const EX_BATCH = 50;
+/* 活动页状态：首批数据量小，整表加载后按 50 条分批渲染 */
+let activities = [];
+let actFilter = "全部";
+let actStatus = "全部";
+let actLoadingPromise = null;
+let actFilteredList = [];
+let actVisibleCount = 0;
+let actLoadingMore = false;
+let actSeq = 0;
+const ACT_BATCH = 50;
+const ACT_TYPES = ["讲座","研学","工作坊","比赛","培训","亲子","活动"];
+const ACT_EMOJI = {"讲座":"i-message","研学":"i-map","工作坊":"i-ruler","比赛":"i-medal","培训":"i-book","亲子":"i-users","活动":"i-calendar"};
 let curRegion = "精选·一级";   // 默认展示一级精选
 let curProv = "全部";
 let curLevel = "全部";
@@ -526,6 +566,8 @@ function readURL(){
   curSearch = p.get("q") || "";
   showClosed = p.get("closed") === "1";
   if(["全部","长期","临时","其他"].includes(p.get("ex"))) exFilter = p.get("ex");
+  if(ACT_TYPES.includes(p.get("act"))) actFilter = p.get("act");
+  if(["报名中","待公布","已结束"].includes(p.get("ast"))) actStatus = p.get("ast");
   favOnly = p.get("fav") === "1";
   if(p.get("view") === "map") viewMode = "map";
 }
@@ -538,6 +580,8 @@ function syncURL(){
   if(curSearch) p.set("q",curSearch);
   if(showClosed) p.set("closed","1");
   if(curTab==="exhibition" && exFilter!=="全部") p.set("ex",exFilter);
+  if(curTab==="activity" && actFilter!=="全部") p.set("act",actFilter);
+  if(curTab==="activity" && actStatus!=="全部") p.set("ast",actStatus);
   if(favOnly) p.set("fav","1");
   if(viewMode==="map") p.set("view","map");
   const s = p.toString();
@@ -748,13 +792,19 @@ async function setTab(tab){
   const input = document.getElementById("searchInput");
   input.placeholder = tab==="home" ? "搜索博物馆 / 展览…" :
     (tab==="museum" ? "搜索博物馆名称 / 城市 / 地址…" :
-    (tab==="exhibition" ? "搜索展览名称 / 博物馆…" : "搜索…"));
+    (tab==="exhibition" ? "搜索展览名称 / 博物馆…" :
+    (tab==="activity" ? "搜索活动名称 / 博物馆 / 主讲人…" : "搜索…")));
   if(tab==="home") await renderHome();
   if(tab==="museum") loadPage();
   if(tab==="exhibition"){
     document.getElementById("exStat").textContent = "展览数据加载中…";
     await ensureExhibitions();
     renderExhibitions();
+  }
+  if(tab==="activity"){
+    document.getElementById("actStat").textContent = "活动数据加载中…";
+    await ensureActivities();
+    renderActivities();
   }
   syncURL();
 }
@@ -912,6 +962,157 @@ async function openExModal(i){
 }
 function closeExModal(){
   document.getElementById("exMask").classList.remove("show");
+  document.body.style.overflow="";
+}
+
+/* ---------- 活动页 ---------- */
+function ensureActivities(){
+  if(activities.length) return Promise.resolve(activities);
+  if(actLoadingPromise) return actLoadingPromise;
+  actLoadingPromise = fetch("data/activities.json")
+    .then(r=>r.json())
+    .then(arr=>{ activities=arr; return arr; })
+    .finally(()=>{ actLoadingPromise=null; });
+  return actLoadingPromise;
+}
+function actTypeOf(a){ return ACT_TYPES.includes(a.type) ? a.type : "活动"; }
+function actDateRange(a){
+  const s=fmtExDay(a.start), e=fmtExDay(a.end);
+  if(s&&e) return s+"~"+e;
+  if(s) return s;
+  if(e) return "至"+e;
+  return String(a.time_text||"时间详见官网").replace(/\s+/g," ").slice(0,26);
+}
+function cleanActTime(t){
+  const s = String(t||"")
+    .replace(/阅读[:：]?\s*\d+\s*次?/g,"")
+    .replace(/浏览[:：]?\s*\d+\s*次?/g,"")
+    .replace(/作者[:：]?\s*[^\s]+/g,"")
+    .replace(/发布时间[:：]?\s*\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g,"")
+    .replace(/\s+/g," ").trim();
+  return s;
+}
+function actCardHTML(a){
+  const i = activities.indexOf(a);
+  const st = a.status||"待公布";
+  return `
+    <div class="ex-card" onclick="openActModal(${i})">
+      <div class="ex-logo">
+        <div class="grad ex-logo-fallback" style="background:${exGrad(a.name)}"></div>
+        <div class="emoji ex-logo-fallback" style="color:var(--gold2)"><svg class="ico" style="width:38px;height:38px"><use href="#${ACT_EMOJI[actTypeOf(a)]||"i-calendar"}"/></svg></div>
+        ${a.poster?`<img class="poster" src="${esc(a.poster)}" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelectorAll('.ex-logo-fallback').forEach(x=>x.style.display='flex')">`:""}
+        <div class="ex-badge ${st==="报名中"?"long":"temp"}">${esc(st)}</div>
+      </div>
+      <div class="ex-body">
+        <h3>${esc(a.name)}</h3>
+        <div class="ex-line"><svg class="ico sm"><use href="#i-calendar"/></svg>${esc(actDateRange(a))}</div>
+        <div class="ex-line"><svg class="ico sm"><use href="#i-building"/></svg>${esc(a.museum)} · ${esc(a.prov)}</div>
+        <div class="ex-hint">${esc(actTypeOf(a))} · 查看详情 →</div>
+      </div>
+    </div>`;
+}
+function renderActChips(){
+  document.getElementById("actTypeChips").innerHTML =
+    `<span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 活动类型</span>` +
+    ACT_TYPES.map(t=>{
+      const n = t==="全部" ? activities.length : activities.filter(a=>actTypeOf(a)===t).length;
+      return n ? `<div class="chip ${actFilter===t?"active":""}" onclick="setActFilter('${t}')">${t}<small>${n}</small></div>` : "";
+    }).join("");
+  document.getElementById("actStatusChips").innerHTML =
+    `<span class="label"><svg class="ico sm"><use href="#i-clock"/></svg> 报名状态</span>` +
+    ["全部","报名中","待公布","已结束"].map(s=>{
+      const n = s==="全部" ? activities.length : activities.filter(a=>(a.status||"待公布")===s).length;
+      return n ? `<div class="chip ${actStatus===s?"active":""}" onclick="setActStatus('${s}')">${s}<small>${n}</small></div>` : "";
+    }).join("");
+}
+function setActFilter(t){ actFilter=t; renderActivities(); syncURL(); }
+function setActStatus(s){ actStatus=s; renderActivities(); syncURL(); }
+function activityMatches(a,q){
+  return !q || [a.name,a.museum,a.lecturer,a.venue,a.prov].some(v=>String(v||"").toLowerCase().includes(q));
+}
+function appendActCards(seq=actSeq){
+  if(actLoadingMore || seq!==actSeq) return;
+  if(actVisibleCount>=actFilteredList.length) return;
+  actLoadingMore = true;
+  const next = Math.min(actFilteredList.length, actVisibleCount+ACT_BATCH);
+  document.getElementById("actGrid").insertAdjacentHTML("beforeend",
+    actFilteredList.slice(actVisibleCount,next).map(actCardHTML).join(""));
+  actVisibleCount = next;
+  const s = document.getElementById("actSentinel");
+  s.innerHTML = actVisibleCount>=actFilteredList.length
+    ? `<svg class="ico sm"><use href="#i-check"/></svg> 已全部加载（共 ${actVisibleCount} 个活动）`
+    : `<svg class="ico sm"><use href="#i-arrow-down"/></svg> 继续下拉加载更多（每次 ${ACT_BATCH} 个，已显示 ${actVisibleCount}/${actFilteredList.length}）`;
+  actLoadingMore = false;
+  if(actVisibleCount<actFilteredList.length){
+    setTimeout(()=>{
+      const x=document.getElementById("actSentinel");
+      if(x.getBoundingClientRect().top<window.innerHeight+200) appendActCards(seq);
+    },60);
+  }
+}
+function renderActivities(){
+  renderActChips();
+  const q = curSearch.toLowerCase();
+  actFilteredList = activities.filter(a=>
+    (actFilter==="全部" || actTypeOf(a)===actFilter) &&
+    (actStatus==="全部" || (a.status||"待公布")===actStatus) &&
+    activityMatches(a,q));
+  actVisibleCount = 0; actSeq++;
+  document.getElementById("actStat").textContent =
+    `共 ${actFilteredList.length} 个活动${curSearch?"（搜索结果）":""} · 先显示 ${Math.min(ACT_BATCH,actFilteredList.length)} 个`;
+  const grid = document.getElementById("actGrid");
+  grid.innerHTML = actFilteredList.length ? "" : `<div class="empty"><div class="icon">🔍</div>没有找到匹配的活动</div>`;
+  const s = document.getElementById("actSentinel");
+  s.style.display = actFilteredList.length ? "block" : "none";
+  if(actFilteredList.length) appendActCards(actSeq);
+}
+function openActModal(i){
+  const a = activities[i]; if(!a) return;
+  document.getElementById("actGrad").style.background = exGrad(a.name);
+  document.getElementById("actEmoji").innerHTML = `<svg class="ico" style="width:44px;height:44px;color:var(--gold2)"><use href="#${ACT_EMOJI[actTypeOf(a)]||"i-calendar"}"/></svg>`;
+  document.getElementById("actName").textContent = a.name;
+  document.getElementById("actSub").textContent = `${a.museum} · ${a.prov} · ${actDateRange(a)}`;
+  const st = a.status||"待公布";
+  document.getElementById("actTags").innerHTML =
+    `<span class="tag ${st==="报名中"?"free":"warn"}"><svg class="ico sm"><use href="#${st==="报名中"?"i-check":"i-clock"}"/></svg>${esc(st)}</span>` +
+    `<span class="tag"><svg class="ico sm"><use href="#i-layers"/></svg>${esc(actTypeOf(a))}</span>` +
+    (a.fee==="免费" ? `<span class="tag free"><svg class="ico sm"><use href="#i-ticket"/></svg>免费</span>`
+      : (a.fee?`<span class="tag warn"><svg class="ico sm"><use href="#i-ticket"/></svg>${esc(a.fee)}</span>`:""));
+  const when = [
+    ["i-clock","活动时间",(cleanActTime(a.time_text)||actDateRange(a)).slice(0,140)],
+    ["i-calendar","结构化日期",actDateRange(a)],
+    ["i-pin","活动地点",a.venue||"详见官网"]
+  ];
+  if(a.mode) when.push(["i-globe","参与方式",a.mode]);
+  document.getElementById("actWhen").innerHTML = when.map(([icon,k,v],idx)=>
+    `<div class="info-item ${idx===0?"full":""}"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  const join = [
+    ["i-users","面向人群",a.audience||"公众"],
+    ["i-ticket","费用",a.fee||"详见官网"],
+    ["i-clock","报名方式",a.registration||"详见官网"],
+    ["i-building","主办单位",a.organizer||a.museum]
+  ];
+  if(a.capacity) join.push(["i-medal","人数限制",a.capacity]);
+  if(a.lecturer) join.push(["i-medal","主讲 / 导师",a.lecturer]);
+  document.getElementById("actJoin").innerHTML = join.map(([icon,k,v])=>
+    `<div class="info-item"><div class="k"><svg class="ico sm"><use href="#${icon}"/></svg>${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  let desc = String(a.desc||"")
+    .replace(/^当前位置[\s\S]*?已被阅读[:：]?\s*\d+\s*次\s*/,"")
+    .replace(/已被阅读[:：]?\s*\d+\s*次/g,"")
+    .replace(/发布时间[:：]?\s*\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}/g,"")
+    .trim();
+  document.getElementById("actDesc").textContent = desc || "暂无简介，请查看官方页面。";
+  const ps=document.getElementById("actPosterSec"), pi=document.getElementById("actPosterImg");
+  if(a.poster){ pi.onload=()=>ps.style.display="block"; pi.onerror=()=>ps.style.display="none"; pi.src=a.poster; ps.style.display="block"; }
+  else{ pi.removeAttribute("src"); ps.style.display="none"; }
+  const btn=document.getElementById("actBtn");
+  if(/^https?:\/\//.test(a.link||"")){ btn.disabled=false; btn.onclick=()=>window.open(a.link,"_blank"); }
+  else{ btn.disabled=true; btn.onclick=null; }
+  document.getElementById("actMask").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeActModal(){
+  document.getElementById("actMask").classList.remove("show");
   document.body.style.overflow="";
 }
 
@@ -1198,6 +1399,13 @@ const exIo = new IntersectionObserver(entries=>{
 exIo.observe(document.getElementById("exSentinel"));
 document.getElementById("exSentinel").addEventListener("click",()=>appendExCards(exSeq));
 
+/* 活动下拉加载 */
+const actIo = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && curTab==="activity" && !actLoadingMore) appendActCards(actSeq);
+}, {rootMargin:"300px"});
+actIo.observe(document.getElementById("actSentinel"));
+document.getElementById("actSentinel").addEventListener("click",()=>appendActCards(actSeq));
+
 /* ---------- 详情弹窗 ---------- */
 function renderMuseumExhibitions(m){
   const exSec = document.getElementById("mExSec");
@@ -1274,7 +1482,7 @@ function closeModal(){
   document.body.style.overflow="";
 }
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ closeModal(); closeExModal(); }
+  if(e.key==="Escape"){ closeModal(); closeExModal(); closeActModal(); }
 });
 
 /* ---------- 搜索与开关 ---------- */
@@ -1284,6 +1492,7 @@ document.getElementById("searchInput").addEventListener("input",e=>{
   searchTimer = setTimeout(()=>{
     curSearch = e.target.value.trim();
     if(curTab==="exhibition"){ ensureExhibitions().then(()=>{ renderExhibitions(); syncURL(); }); return; }
+    if(curTab==="activity"){ ensureActivities().then(()=>{ renderActivities(); syncURL(); }); return; }
     if(curTab==="home"){ setTab("museum"); return; }
     page = 1; syncURL(); loadPage();
   }, 350);
