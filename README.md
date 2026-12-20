@@ -1,6 +1,8 @@
-# fun-museum · 博物之境
+# 趣博物馆 · FUN MUSEUM
 
 中国博物馆导航静态网站：收录全国 13,500+ 家博物馆，支持地区/省份筛选、搜索、分页浏览与详情展示。
+
+品牌：中文「趣博物馆」，英文「FUN MUSEUM」；Logo 为单环三段粗弧 + 横线圆点 + FUN/MUSEUM 英文的金色徽标，参考 FIFA Museum 的圆弧环形式（`logo.svg` 完整版，`favicon.svg` 简化版）。
 
 ## 结构
 

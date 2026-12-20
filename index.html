@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>博物之境 · 中国博物馆导航</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9a25e'/%3E%3Cpath d='M12 24h40M16 24v22M28 24v22M36 24v22M48 24v22M10 50h44M32 12l20 10H12z' fill='none' stroke='%2314120c' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>趣博物馆 · FUN MUSEUM · 中国博物馆导航</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root{
     --bg:#0f1117; --panel:#181b24; --panel2:#1f2330; --line:#2a2f3d;
@@ -72,7 +72,8 @@
   header{position:sticky;top:0;z-index:50;background:rgba(15,17,23,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .head-inner{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
-  .logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#8a6a35);display:flex;align-items:center;justify-content:center;font-size:21px}
+  .logo-mark{width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+  .logo-mark svg{width:100%;height:100%;display:block}
   .logo h1{font-size:19px;letter-spacing:2px}
   .logo p{font-size:11px;color:var(--muted);letter-spacing:4px}
   .search{flex:1;min-width:240px;max-width:460px;position:relative}
@@ -298,8 +299,14 @@
 <header>
   <div class="head-inner">
     <div class="logo">
-      <div class="logo-mark">🏛️</div>
-      <div><h1>博物之境</h1><p>MUSEUM ATLAS</p></div>
+      <div class="logo-mark"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c98a"/><stop offset="1" stop-color="#b98f4e"/></linearGradient></defs>
+        <rect width="200" height="200" rx="40" fill="#171a22"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="url(#lg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="123 32 77 28 105 50" stroke-dashoffset="-49"/>
+        <line x1="34" y1="100" x2="166" y2="100" stroke="url(#lg)" stroke-width="5"/>
+        <circle cx="100" cy="100" r="9" fill="url(#lg)"/>
+      </svg></div>
+      <div><h1>趣博物馆</h1><p>FUN MUSEUM</p></div>
     </div>
     <div class="search">
       <svg class="ico"><use href="#i-search"/></svg>
@@ -318,7 +325,7 @@
 <div id="view-home">
   <section class="hero">
     <div class="hero-inner">
-      <span class="hero-tag"><svg class="ico sm"><use href="#i-gem"/></svg> 中国博物馆导航</span>
+      <span class="hero-tag"><svg class="ico sm"><use href="#i-gem"/></svg> FUN MUSEUM · 中国博物馆导航</span>
       <h2>在一座馆里，<br>读懂一片<em>山河与时光</em></h2>
       <p class="hero-lead">从新展开幕的现场出发，遇见正在讲述故事的博物馆。这里收录全国博物馆名录与展览线索，按地区、等级、时间慢慢看。</p>
       <div class="hero-stats">
@@ -503,7 +510,7 @@
   </div>
 </div>
 
-<footer>博物之境 · 收录全国博物馆名录数据（国家文物局）</footer>
+<footer>趣博物馆 · FUN MUSEUM · 收录全国博物馆名录数据（国家文物局）</footer>
 
 <script>
 /* ---------- 常量 ---------- */
