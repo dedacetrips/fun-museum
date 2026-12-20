@@ -223,8 +223,6 @@
   .btn:hover:not(:disabled){filter:brightness(1.1)}
 
   /* ===== 展览页 ===== */
-  .ex-banner{max-width:860px;margin:16px auto 0;padding:0 24px;font-size:12px;color:var(--muted)}
-  .ex-banner span{color:var(--gold2)}
   .ex-grid{max-width:860px;margin:14px auto 40px;padding:0 24px;display:flex;flex-direction:column;gap:12px}
   .ex-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;gap:14px;padding:12px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
   .ex-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.4)}
@@ -413,7 +411,6 @@
 </div><!-- /view-museum -->
 
 <div id="view-exhibition" style="display:none">
-  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 展览数据来源：<span>国家文物局「看展览」+ 国家文物局展览报道 + 中国博物馆协会「展览与活动」+ 澎湃新闻「一周展讯」+ 雅昌艺术网「展览数据库」+ 各级博物馆官网</span>（2002.1–2027.3，8502 条）</div>
   <div class="filters" style="margin-bottom:8px">
     <div class="filter-row" id="exChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 展览类型</span></div>
   </div>
@@ -423,7 +420,6 @@
 </div>
 
 <div id="view-activity" style="display:none">
-  <div class="ex-banner"><svg class="ico sm"><use href="#i-info"/></svg> 活动数据来源：<span>一级博物馆官网「活动预告 / 讲座 / 研学 / 报名」栏目，仅收录面向公众开放的活动</span>（首批 83 条）</div>
   <div class="filters" style="margin-bottom:8px">
     <div class="filter-row" id="actTypeChips"><span class="label"><svg class="ico sm"><use href="#i-filter"/></svg> 活动类型</span></div>
     <div class="filter-row" id="actStatusChips"><span class="label"><svg class="ico sm"><use href="#i-clock"/></svg> 报名状态</span></div>
